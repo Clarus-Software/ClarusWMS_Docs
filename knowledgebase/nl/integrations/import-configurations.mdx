@@ -1,0 +1,190 @@
+---
+title: "Importconfiguraties"
+description: "Bouw uw eigen import voor CSV-, XML-, EDI- of tekstbestanden: stel het bestandsformaat in, schoon het bestand op en koppel elke regel met flows en stappen aan records in Clarus."
+sidebarTitle: "Importconfiguraties"
+---
+
+Een **importconfiguratie** vertelt Clarus hoe een bestand gelezen moet worden en wat er met elke regel moet gebeuren. U stelt het bestandsformaat in en bouwt daarna een lijst met stappen, zoals "zoek het account" en "maak een product aan", die op elke regel worden uitgevoerd. Zodra de configuratie is opgeslagen, kunt u er via de pagina **Importbestanden** bestanden mee uploaden.
+
+<Info>Importconfiguraties zijn in **select beta**. Als **Importconfiguraties** niet onder **Importen** in het linkermenu staat, is de functie nog niet voor uw account ingeschakeld. Neem contact op met Clarus support als u wilt deelnemen.</Info>
+
+## Voordat u begint
+
+- Om importconfiguraties te bekijken, heeft uw rol de mogelijkheid **Importconfiguraties** met **Lezen**-toegang nodig. Om ze aan te maken, te wijzigen of te verwijderen, heeft uw rol ook **Beheren**-toegang nodig. De rol Admin heeft standaard beide. Zie [Gebruikersrollen](/knowledgebase/nl/users-and-roles/user-roles-guide).
+- Om bestanden met een configuratie te uploaden, heeft uw rol **Importbestanden** met **Beheren**-toegang nodig. Zie [Importlogs](/knowledgebase/nl/troubleshooting/import-logs).
+- Houd een voorbeeld van het bestand bij de hand. U moet de kolomnamen kennen (of, bij XML en EDI, de sleutels en segmenten) om ze te koppelen.
+
+## Hoe een importconfiguratie werkt
+
+Elke configuratie is een boom van stappen, links op het configuratiescherm onder **Stappen**:
+
+| Onderdeel | Wat het doet |
+|---|---|
+| **Trigger** | De bovenkant van de boom: **Wanneer een bestand wordt geüpload**. Bevat de naam van de configuratie, het **Bestandsformaat**, wat er gebeurt **Als een regel mislukt**, en eventuele **Opschoonstappen**. |
+| **Flows** | Elke regel in het bestand doorloopt de flows, van boven naar beneden. Een flow kan worden beperkt tot bepaalde regels, zoals regels die met `HDR` beginnen. |
+| **Stappen** | Elke flow is een lijst met stappen die op volgorde worden uitgevoerd op elke regel waarop de flow van toepassing is. Een stap zoekt een record, maakt er een aan, onthoudt een waarde voor later of splitst op een voorwaarde. |
+
+Stappen kunnen waarden aan elkaar doorgeven. Een stap die een account zoekt, onthoudt het, zodat een latere stap het `account_id` van een product kan vullen met `account.id`.
+
+## Een importconfiguratie aanmaken
+
+<Steps>
+  <Step title="Open Importconfiguraties">
+    Ga in het linkermenu naar **Importen** > **Importconfiguraties** en klik op **Nieuw**.
+  </Step>
+  <Step title="Geef een naam en kies het bestandsformaat">
+    Geef de configuratie een **Naam** die zegt wat er wordt geïmporteerd en waarvandaan, zoals *Producten van Acme*.
+
+    Kies het **Bestandsformaat**:
+
+    | Bestandsformaat | Gebruik het voor |
+    |---|---|
+    | **CSV met kopregel** | Spreadsheetachtige bestanden waarvan de eerste rij de kolommen benoemt. Kolommen worden met hun naam aangeduid, zoals `Order Ref`. |
+    | **CSV zonder kopregel** | Hetzelfde, maar zonder kopregel. |
+    | **XML** | XML-bestanden. Waarden worden met hun sleutel aangeduid. |
+    | **EDI** | EDIFACT- en X12-berichten. Waarden worden met segment en positie aangeduid. |
+    | **Platte tekst** | Bestanden die regel voor regel worden gelezen. |
+  </Step>
+  <Step title="Kies wat er gebeurt als een regel mislukt">
+    **Als een regel mislukt** bepaalt wat Clarus doet wanneer één regel niet kan worden geïmporteerd, bijvoorbeeld omdat een product waarnaar wordt verwezen niet bestaat:
+
+    - **Die regel overslaan en doorgaan** importeert elke regel die het kan en toont de regels die zijn mislukt.
+    - **De hele import stoppen** importeert niets uit het bestand zodra een regel mislukt.
+  </Step>
+  <Step title="Stel de scheidingstekens in">
+    Stel voor CSV-bestanden het **Kolomscheidingsteken** in. Standaard is dat een komma; gebruik `;` als uw bestand met puntkomma's is gescheiden.
+
+    Stel voor EDI-bestanden het **Veldscheidingsteken** in (meestal `+` in EDIFACT, `*` in X12), het **Subveldscheidingsteken** (meestal `:` in EDIFACT, `>` in X12) en het **Escapeteken** (meestal `?` in EDIFACT).
+  </Step>
+  <Step title="Opslaan">
+    Klik op **Opslaan**. De configuratie opent in de stappeneditor, klaar om flows toe te voegen.
+  </Step>
+</Steps>
+
+## De stappen bouwen
+
+Het configuratiescherm is in tweeën gedeeld. De boom **Stappen** staat links; selecteer een stap om die rechts te bewerken. Sleep de scheidingslijn om de breedte van de boom aan te passen.
+
+### Eerst het bestand opschonen
+
+Selecteer de stap **Trigger** om de naam, het formaat en de scheidingstekens te wijzigen en om **Opschoonstappen** toe te voegen. Die wijzigen het bestand voordat Clarus het leest, en worden van boven naar beneden uitgevoerd. Klik op **Opschoonstap toevoegen** en kies er een:
+
+| Opschoonstap | Formaten | Wat het doet |
+|---|---|---|
+| **Een reeks regels verwijderen** | CSV, EDI | Verwijdert regels van de **Eerste regel** tot de **Laatste regel**, zoals een titelregel boven de kopregel. |
+| **Elke overeenkomst met een patroon verwijderen** | CSV, EDI | Verwijdert alle tekst die overeenkomt met een reguliere expressie. |
+| **Elke overeenkomst met een patroon vervangen** | CSV, EDI | Vervangt alle tekst die overeenkomt met een reguliere expressie door de tekst die u opgeeft. |
+| **Tekst aan het begin van elke regel zetten** | CSV, EDI | Zet dezelfde tekst aan het begin van elke regel. |
+| **Tekst aan het einde van elke regel zetten** | CSV, EDI | Zet dezelfde tekst aan het einde van elke regel. |
+| **Beginnen bij een genest deel van de XML** | XML | Leest het bestand vanaf een genest element, zoals `Orders.Order`, zodat elke order als een regel wordt behandeld. |
+
+Platte-tekstbestanden hebben geen opschoonstappen.
+
+### Een flow toevoegen
+
+Klik op **Voeg de eerste flow toe** (of **Flow toevoegen** onder de bestaande flows). Geef de flow een **Naam**; Clarus vult de **Code** daaruit in, die u kunt wijzigen. Elke flow heeft een code nodig die geen andere flow gebruikt.
+
+Voeg onder **Alleen draaien op regels waar** voorwaarden toe om te beperken op welke regels de flow draait. Zonder voorwaarden draait de flow op elke regel. Klik op **Voorwaarde toevoegen** en kies wat er wordt gecontroleerd:
+
+- **Regels die met bepaalde tekst beginnen** / **Regels die niet met bepaalde tekst beginnen** — handig voor bestanden met kop- en detailregels door elkaar, zoals `HDR` en `LIN`.
+- **Regels waar een kolom of sleutel een waarde heeft** / **Regels waar een kolom of sleutel leeg is**.
+- **Regels waar een veld van het laatste record gelijk is aan een waarde** / **niet gelijk is aan een waarde** — vergelijkt een veld van het record dat het laatst in deze import is aangemaakt.
+
+Een regel moet aan elke voorwaarde voldoen om de flow erop te laten draaien.
+
+### Stappen aan een flow toevoegen
+
+Klik onder de flow op **Stap toevoegen** en kies het soort stap. De meest gebruikte zijn:
+
+| Stap | Gebruik het om |
+|---|---|
+| **Een bestaand record zoeken** | Iets op te zoeken dat al bestaat, zoals een account of product, zodat latere stappen ernaar kunnen verwijzen. |
+| **Een record aanmaken** | Een record aan te maken, zoals een product of verkooporder, waarbij elk veld uit de regel wordt gevuld. Koppel `id` om in plaats daarvan een bestaand record bij te werken. |
+| **Een onderliggend record aanmaken** | Een record aan te maken dat hoort bij een record dat eerder in de flow is aangemaakt, zoals een orderregel op een order. |
+| **Een waarde onthouden** | Een waarde onder een naam op te slaan, voor latere stappen. |
+| **Acties alleen uitvoeren als een voorwaarde geldt** | Afhankelijk van de regel andere stappen uit te voeren, met de takken **Als**, **Anders, als** en **Anders**. |
+| **Acties uitvoeren voor elk item in een lijst** | Stappen te herhalen voor elk item in een lijst, zoals de `LIN`-segmenten van een EDI-order. |
+
+Het formulier van elke stap legt uit wat de stap doet en wat die nodig heeft. Zie [Stappen van een importconfiguratie](/knowledgebase/nl/integrations/import-configuration-steps) voor elke stap en de opties.
+
+Wanneer u een record aanmaakt, vertelt Clarus welke velden nog nodig zijn, bijvoorbeeld *Nog nodig om een goods_out aan te maken: account_id, reference.*
+
+### Stappen verplaatsen, kopiëren en verwijderen
+
+Gebruik het menu bij elke stap in de boom om die **Naar boven**, **Naar beneden** te verplaatsen, te **Dupliceren** of te **Verwijderen**. Als u een stap verwijdert die andere stappen bevat, worden die ook verwijderd. Er wordt niets verwijderd tot u opslaat.
+
+### Opslaan en problemen oplossen
+
+Klik op **Opslaan**. Als een stap onvolledig is, bijvoorbeeld een stap **Een record aanmaken** zonder recordtype, slaat Clarus niet op. Clarus meldt hoeveel problemen er zijn, selecteert de eerste stap met een probleem en markeert elke stap die aandacht nodig heeft in de boom. Los ze op en sla opnieuw op.
+
+## Voorbeeld: producten importeren uit een CSV-bestand
+
+Deze configuratie maakt voor elke regel van het onderstaande bestand een product aan en koppelt het aan een bestaand account.
+
+```text
+SKU,Description,Barcode,Account
+WIDGET-01,Blue widget,5012345678900,ACME
+WIDGET-02,Red widget,5012345678917,ACME
+```
+
+<Steps>
+  <Step title="Trigger">
+    **Bestandsformaat**: **CSV met kopregel**. **Kolomscheidingsteken**: `,`.
+  </Step>
+  <Step title="Flow">
+    Voeg een flow toe met de naam *Producten*, zonder voorwaarden, zodat die op elke regel draait.
+  </Step>
+  <Step title="Het account zoeken">
+    Voeg een stap **Een bestaand record zoeken** toe. **Recordtype**: `account`. Voeg onder **Zoeken op** een veld toe: `code`, **Is precies**, **Een kolom of sleutel in het bestand**, `Account`.
+  </Step>
+  <Step title="Het product aanmaken">
+    Voeg een stap **Een record aanmaken** toe. **Recordtype**: `product`. Voeg onder **Velden om in te stellen** toe:
+
+    | Veld | Waarde halen uit | Waarde |
+    |---|---|---|
+    | `code` | **Een kolom of sleutel in het bestand** | `SKU` |
+    | `description` | **Een kolom of sleutel in het bestand** | `Description` |
+    | `barcode` | **Een kolom of sleutel in het bestand** | `Barcode` |
+  </Step>
+  <Step title="Koppelen aan het account">
+    Voeg een stap **Een onderliggend record aanmaken** toe. **Bovenliggend record**: `product`. **Recordtype**: `account_product`. Voeg het veld `account_id` toe, gehaald uit **Een onthouden waarde**, `account.id`.
+  </Step>
+</Steps>
+
+## Een bestand met een configuratie uploaden
+
+<Steps>
+  <Step title="Open Importbestanden">
+    Ga in het linkermenu naar **Importen** > **Importbestanden** en klik op **Uploaden**.
+  </Step>
+  <Step title="Kies het bestand en de configuratie">
+    Selecteer het bestand (maximaal 1 MB) en kies de **Importconfiguratie** waarmee het verwerkt moet worden.
+  </Step>
+  <Step title="Uploaden">
+    Klik op **Uploaden**. Het bestand wordt in de wachtrij gezet voor verwerking en verschijnt in de lijst met de bron **UI Upload**.
+  </Step>
+</Steps>
+
+Open het bestand om te zien of het is verwerkt en, als het is mislukt, welke regels zijn mislukt en waarom. Zodra u de configuratie hebt verbeterd, gebruikt u **Opnieuw proberen** om hetzelfde bestand opnieuw te verwerken. Zie [Importlogs](/knowledgebase/nl/troubleshooting/import-logs).
+
+<Tip>Test een nieuwe configuratie eerst met een klein bestand van twee of drie regels. Kies tijdens het testen **De hele import stoppen**, zodat een fout geen gedeeltelijke import achterlaat.</Tip>
+
+## Kopiëren, back-up maken en als JSON bewerken
+
+- **Downloaden** bovenaan het configuratiescherm slaat de hele configuratie op als JSON-bestand, als back-up of om die naar een andere omgeving te kopiëren.
+- Onder **Trigger** > **Geavanceerd** toont **Configuratie (JSON)** de hele configuratie als JSON. Wijzigingen daar werken de stappen bij, en wijzigingen aan de stappen verschijnen daar. Plak hier een gedownloade configuratie om die te kopiëren. Er wordt niets bewaard tot u opslaat.
+
+<AccordionGroup>
+  <Accordion title="Kan één bestand records van meer dan één type aanmaken?">
+    Ja. Voeg meerdere stappen aan een flow toe, of meerdere flows. Zo kan de ene flow een order aanmaken uit `HDR`-regels en een andere orderregels toevoegen uit `LIN`-regels.
+  </Accordion>
+  <Accordion title="Kan ik bestaande records bijwerken in plaats van nieuwe aan te maken?">
+    Voor recordtypes die dat ondersteunen, ja. Voeg in een stap **Een record aanmaken** een veld `id` toe met het ID van het bestaande record, meestal uit een stap **Een bestaand record zoeken**. Clarus geeft aan wanneer een stap bijwerkt in plaats van aanmaakt.
+  </Accordion>
+  <Accordion title="Wat zijn handmatige flows?">
+    Handmatige flows draaien alleen wanneer een stap **Een handmatige flow uitvoeren voor elk item in een lijst** ze aanroept. Ze kunnen worden toegevoegd in de JSON onder **Geavanceerd**. Gebruik voor nieuwe configuraties in plaats daarvan **Acties uitvoeren voor elk item in een lijst**, waarmee de herhaalde stappen in de boom blijven.
+  </Accordion>
+  <Accordion title="Werken configuraties met bestanden die via SFTP worden verstuurd?">
+    Bestanden die via SFTP binnenkomen, worden door Clarus aan hun configuratie gekoppeld. Neem contact op met Clarus support als u bestanden die via SFTP binnenkomen wilt laten verwerken met een configuratie die u zelf hebt gebouwd. Zie [Maatwerkimports](/knowledgebase/nl/integrations/bespoke-imports).
+  </Accordion>
+</AccordionGroup>

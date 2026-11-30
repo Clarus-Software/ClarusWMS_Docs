@@ -1,0 +1,190 @@
+---
+title: "Import Configurations"
+description: "Build your own import for CSV, XML, EDI or text files: set the file format, clean the file up, then map each line to records in Clarus with flows and steps."
+sidebarTitle: "Import Configurations"
+---
+
+An **import configuration** tells Clarus how to read a file and what to do with each line in it. You set the file format, then build a list of steps, such as "find the account" and "create a product", that run on every line. Once it is saved, you can upload files against the configuration from the **Import Files** page.
+
+<Info>Import configurations are in **select beta**. If **Import Configurations** isn't under **Imports** in the left-hand menu, it hasn't been enabled for your account yet. Contact Clarus support if you'd like to take part.</Info>
+
+## Before you start
+
+- To view import configurations, your role needs the **Import Configurations** ability with **Read** access. To create, change or delete them, it also needs **Manage** access. The Admin role has both by default. See [User roles](/knowledgebase/users-and-roles/user-roles-guide).
+- To upload files against a configuration, your role needs **Import Files** with **Manage** access. See [Import Logs](/knowledgebase/troubleshooting/import-logs).
+- Have a sample of the file to hand. You need to know its column names (or, for XML and EDI, the keys and segments) to map them.
+
+## How an import configuration works
+
+Every configuration is a tree of steps, shown on the left of the configuration screen under **Steps**:
+
+| Part | What it does |
+|---|---|
+| **Trigger** | The top of the tree: **When a file is uploaded**. Holds the configuration's name, the **File format**, what happens **If a line fails**, and any **Clean-up steps**. |
+| **Flows** | Each line in the file goes through the flows, top to bottom. A flow can be limited to certain lines, such as lines that start with `HDR`. |
+| **Steps** | Each flow is a list of steps that run in order on every line the flow applies to. A step finds a record, creates one, remembers a value for later, or branches on a condition. |
+
+Steps can pass values to each other. A step that finds an account remembers it, so a later step can set a product's `account_id` from `account.id`.
+
+## Create an import configuration
+
+<Steps>
+  <Step title="Open Import Configurations">
+    In the left-hand menu, go to **Imports** > **Import Configurations** and click **New**.
+  </Step>
+  <Step title="Name it and choose the file format">
+    Give the configuration a **Name** that says what it imports and from where, such as *Products from Acme*.
+
+    Choose the **File format**:
+
+    | File format | Use it for |
+    |---|---|
+    | **CSV with a header row** | Spreadsheet-style files whose first row names the columns. Columns are referred to by name, such as `Order Ref`. |
+    | **CSV without a header row** | The same, but with no header row. |
+    | **XML** | XML files. Values are referred to by their key. |
+    | **EDI** | EDIFACT and X12 messages. Values are referred to by segment and position. |
+    | **Plain text** | Files read one line at a time. |
+  </Step>
+  <Step title="Choose what happens if a line fails">
+    **If a line fails** decides what Clarus does when one line can't be imported, for example because a product it refers to doesn't exist:
+
+    - **Skip that line and carry on** imports every line it can and lists the ones that failed.
+    - **Stop the whole import** imports nothing from the file once any line fails.
+  </Step>
+  <Step title="Set the separators">
+    For CSV files, set the **Column separator**. It defaults to a comma; use `;` if your file is semicolon-separated.
+
+    For EDI files, set the **Field separator** (usually `+` in EDIFACT, `*` in X12), the **Sub-field separator** (usually `:` in EDIFACT, `>` in X12) and the **Escape character** (usually `?` in EDIFACT).
+  </Step>
+  <Step title="Save">
+    Click **Save**. The configuration opens in the step editor, ready for you to add flows.
+  </Step>
+</Steps>
+
+## Build the steps
+
+The configuration screen is split in two. The **Steps** tree is on the left; select any step to edit it on the right. Drag the divider to resize the tree.
+
+### Clean up the file first
+
+Select the **Trigger** step to change the name, format and separators, and to add **Clean-up steps**. These change the file before Clarus reads it, and run top to bottom. Click **Add clean-up step** and choose one:
+
+| Clean-up step | Formats | What it does |
+|---|---|---|
+| **Remove a range of lines** | CSV, EDI | Removes lines from the **First line** to the **Last line**, such as a title line above the header row. |
+| **Remove every match of a pattern** | CSV, EDI | Removes all text matching a regular expression. |
+| **Replace every match of a pattern** | CSV, EDI | Replaces all text matching a regular expression with the text you give. |
+| **Add text to the start of every line** | CSV, EDI | Adds the same text to the start of each line. |
+| **Add text to the end of every line** | CSV, EDI | Adds the same text to the end of each line. |
+| **Start from a nested part of the XML** | XML | Reads the file from a nested element, such as `Orders.Order`, so each order is treated as a line. |
+
+Plain text files have no clean-up steps.
+
+### Add a flow
+
+Click **Add the first flow** (or **Add flow** under the existing flows). Give the flow a **Name**; Clarus fills in the **Code** from it, which you can change. Each flow needs a code no other flow uses.
+
+Under **Only run on lines where**, add conditions to limit which lines the flow runs on. Without any, the flow runs on every line. Click **Add condition** and choose what it checks:
+
+- **Lines that start with some text** / **Lines that do not start with some text** — useful for files that mix header and detail lines, such as `HDR` and `LIN`.
+- **Lines where a column or key has a value** / **Lines where a column or key is empty**.
+- **Lines where a field of the last record equals a value** / **does not equal a value** — compares a field on the record most recently created in this import.
+
+A line must meet every condition for the flow to run on it.
+
+### Add steps to a flow
+
+Under the flow, click **Add step** and choose the kind of step. The most common are:
+
+| Step | Use it to |
+|---|---|
+| **Find an existing record** | Look up something that already exists, such as an account or product, so later steps can point at it. |
+| **Create a record** | Create a record, such as a product or sales order, filling each field from the line. Map `id` to update an existing record instead. |
+| **Create a child record** | Create a record that belongs to one created earlier in the flow, such as an order line on an order. |
+| **Remember a value** | Store a value under a name, for later steps to use. |
+| **Run actions only when a condition holds** | Run different steps depending on the line, with **If**, **Otherwise, if** and **Otherwise** branches. |
+| **Run actions for each item in a list** | Repeat steps for every item in a list, such as the `LIN` segments of an EDI order. |
+
+Each step's form explains what it does and what it needs. For every step and its options, see [Import configuration steps](/knowledgebase/integrations/import-configuration-steps).
+
+When you create a record, Clarus tells you which fields are still needed, for example *Still needed to create a goods_out: account_id, reference.*
+
+### Reorder, copy and remove steps
+
+Use the menu on each step in the tree to **Move Up**, **Move Down**, **Duplicate** or **Delete** it. Removing a step that contains other steps removes those too. Nothing is removed until you save.
+
+### Save and fix issues
+
+Click **Save**. If a step is incomplete, for example a **Create a record** step with no record type, Clarus doesn't save. It tells you how many issues there are, selects the first step with an issue, and marks every step that needs attention in the tree. Fix them and save again.
+
+## Example: import products from a CSV file
+
+This configuration creates a product for each line of the file below and links it to an existing account.
+
+```text
+SKU,Description,Barcode,Account
+WIDGET-01,Blue widget,5012345678900,ACME
+WIDGET-02,Red widget,5012345678917,ACME
+```
+
+<Steps>
+  <Step title="Trigger">
+    **File format**: **CSV with a header row**. **Column separator**: `,`.
+  </Step>
+  <Step title="Flow">
+    Add a flow named *Products*, with no conditions, so it runs on every line.
+  </Step>
+  <Step title="Find the account">
+    Add a **Find an existing record** step. **Record type**: `account`. Under **Find it by**, add a field: `code`, **Is exactly**, **A column or key in the file**, `Account`.
+  </Step>
+  <Step title="Create the product">
+    Add a **Create a record** step. **Record type**: `product`. Under **Fields to set**, add:
+
+    | Field | Take value from | Value |
+    |---|---|---|
+    | `code` | **A column or key in the file** | `SKU` |
+    | `description` | **A column or key in the file** | `Description` |
+    | `barcode` | **A column or key in the file** | `Barcode` |
+  </Step>
+  <Step title="Link it to the account">
+    Add a **Create a child record** step. **Parent record**: `product`. **Record type**: `account_product`. Add the field `account_id`, taken from **A remembered value**, `account.id`.
+  </Step>
+</Steps>
+
+## Upload a file against a configuration
+
+<Steps>
+  <Step title="Open Import Files">
+    In the left-hand menu, go to **Imports** > **Import Files** and click **Upload**.
+  </Step>
+  <Step title="Choose the file and configuration">
+    Select the file (up to 1 MB) and choose the **Import Configuration** to process it with.
+  </Step>
+  <Step title="Upload">
+    Click **Upload**. The file is queued for processing and appears in the list with the source **UI Upload**.
+  </Step>
+</Steps>
+
+Open the file to see whether it processed and, if it failed, which lines failed and why. Once you've corrected the configuration, use **Retry** to process the same file again. See [Import Logs](/knowledgebase/troubleshooting/import-logs).
+
+<Tip>Test a new configuration with a small file of two or three lines first. Choose **Stop the whole import** while you test, so a mistake doesn't leave a partial import behind.</Tip>
+
+## Copy, back up and edit as JSON
+
+- **Download** at the top of the configuration screen saves the whole configuration as a JSON file, as a backup or to copy it to another environment.
+- Under **Trigger** > **Advanced**, **Configuration (JSON)** shows the whole configuration as JSON. Changes there update the steps, and changes to the steps appear there. Paste a downloaded configuration here to copy it. Nothing is stored until you save.
+
+<AccordionGroup>
+  <Accordion title="Can one file create records of more than one type?">
+    Yes. Add several steps to a flow, or several flows. For example, one flow can create an order from `HDR` lines and another can add order lines from `LIN` lines.
+  </Accordion>
+  <Accordion title="Can I update existing records instead of creating new ones?">
+    For record types that support it, yes. In a **Create a record** step, add a field named `id` set to the existing record's ID, typically from a **Find an existing record** step. Clarus tells you when a step will update rather than create.
+  </Accordion>
+  <Accordion title="What are manual flows?">
+    Manual flows run only when a **Run a manual flow for each item in a list** step calls them. They can be added in the JSON under **Advanced**. For new configurations, use **Run actions for each item in a list** instead, which keeps the repeated steps in the tree.
+  </Accordion>
+  <Accordion title="Do configurations work with files sent over SFTP?">
+    Files sent over SFTP are matched to their configuration by Clarus. If you'd like files arriving over SFTP processed with a configuration you've built, contact Clarus support. See [Bespoke Imports](/knowledgebase/integrations/bespoke-imports).
+  </Accordion>
+</AccordionGroup>

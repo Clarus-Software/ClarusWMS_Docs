@@ -1,0 +1,104 @@
+---
+title: "Import Configuration Steps"
+description: "Reference for every step you can add to an import configuration flow, where each value can come from, and how conditions and branches work."
+sidebarTitle: "Import Configuration Steps"
+---
+
+This page lists every step you can add to a flow in an [import configuration](/knowledgebase/integrations/import-configurations), and the options each one takes.
+
+<Info>Import configurations are in **select beta**, so they may not be available on your account yet.</Info>
+
+## Where a value can come from
+
+Most steps take a value from somewhere. Choose where under **Take value from**, then enter the column, key or value beside it:
+
+| Source | What to enter | Example |
+|---|---|---|
+| **A column or key in the file** | The column name (CSV with a header row), the key (XML) or the position (EDI, CSV without a header row) | `Order Ref` |
+| **A remembered value** | The name a **Remember a value** step used, or a found record and its field | `account.id` |
+| **A fixed value** | Text used on every line | `GBP` |
+| **A fixed number** | A number used on every line | `12.5` |
+| **Yes (true)** / **No (false)** | Nothing; the value is always yes or no | |
+| **A date or time written in words** | A date or time described in words | `today` |
+
+When you set a field on a record, you can also choose its **Value type** (**Text**, **Whole number**, **Decimal number**, **Yes or no**, **Date**, **Date and time** or **Time**) and, for dates, a **Date format** such as `%d/%m/%Y`.
+
+## Finding records
+
+### Find an existing record
+
+Looks up a record that already exists, such as an account or product, by matching fields. Later steps use it by choosing **A remembered value** and entering the record type and field, such as `account.id`. Use it before creating a record that needs to point at an existing one.
+
+- **Record type** — what to look for.
+- **Find it by** — at least one field to match. For each, choose the field, how to **Match** it (**Is exactly**, **Contains** or **Contains, ignoring case**) and where the value comes from. The record must match every field.
+- **Continue if not found** — with **Yes**, the line carries on when no record matches, and later values taken from this record are left empty. With **No**, the line fails and is listed in the import's errors.
+
+### Find matching records
+
+Looks up every record that matches the fields under **Find it by** and remembers them as a list, so later steps can count them or repeat for each one. **Most records** caps how many it finds, from 2 to 101. Leave it empty for 101.
+
+### Find a child record
+
+Looks up a record that belongs to one found earlier in the flow, such as a location in a warehouse, by matching one of its fields to a column. Choose the **Parent record**, the **Record type**, the **Field to match** and how to **Match** it, and the **Column or key**.
+
+## Creating and changing records
+
+### Create a record
+
+Creates a record of the chosen **Record type**, filling each field under **Fields to set** from the line. Click **Add field** for each one. Clarus shows which required fields are still missing.
+
+To update an existing record instead, add a field named `id` with the record's ID, typically from a **Find an existing record** step. For record types that support removal, such as alternative codes, also set `destroy` to **Yes (true)** to remove the record.
+
+<Accordion title="Record types you can create">
+  `account_product`, `carrier_alternative_code`, `charge_price`, `collection_address`, `customer`, `delivery_address`, `goods_in_receipt`, `goods_out`, `load`, `location`, `location_group`, `pickface_product`, `product`, `product_alternative_code`, `product_customer_shelf_life`, `product_group`, `product_storage_unit`, `stock`, `stock_account_transfer`, `stock_check`, `stock_hold`, `stock_negative_adjustment`, `stock_release`, `supplier_alternative_code`
+</Accordion>
+
+### Create a child record
+
+Creates a record that belongs to one created earlier in this flow, such as an order line on an order. Choose the **Parent record**, then the **Record type** and its **Fields to set**.
+
+| Parent record | Child records |
+|---|---|
+| `customer` | `address` |
+| `goods_in_receipt` | `address`, `goods_in_receipt_line` |
+| `goods_out` | `address`, `goods_out_line` |
+| `load` | `load_drop` |
+| `product` | `account_product` |
+
+### Set a field on a created record
+
+Changes one field on the most recent record of the chosen type created in this flow. Use it when the value comes from a later column, a remembered value or a fixed value. Choose the **Record type**, the **Field**, and where the value comes from.
+
+## Remembering values
+
+The first three steps store a value under the name you enter in **Remember as**. Later steps use it by choosing **A remembered value** and entering that name.
+
+| Step | What it does |
+|---|---|
+| **Remember a value** | Stores the value, replacing whatever was stored before. |
+| **Add text to a remembered value** | Adds the value to the end of the text already stored, so the text grows with each line. Use it to join text the file splits across lines. To build `ORD1-3` from **Order Ref** and **Line No**, add the column, then a fixed `-`, then the second column. |
+| **Add to a remembered list** | Adds the value to a list, one item per line. A later step can use the whole list. |
+| **Save a value on the import** | Records a value against the import run itself under a **Metadata key**, not on any record, for support and troubleshooting. **If it already has a value** decides whether to **Replace it** or **Add to it**. |
+
+## Conditions and repeats
+
+### Run actions only when a condition holds
+
+Runs one set of steps or another depending on the line. The step appears in the tree with an **If** branch and an **Otherwise** branch. Click **Add “Otherwise, if”** for more branches.
+
+Select a branch to set its conditions under **When**, then add the steps it runs under it in the tree. The branches are tried top to bottom, and the first one whose conditions all hold runs its steps. **Otherwise** runs when none of them did.
+
+Each condition compares a value with another using **equals**, **does not equal**, **is more than**, **is at least**, **is less than**, **is at most**, **has a value** or **is empty**. Either side can be a column, a fixed value or a remembered value. For a remembered list, you can compare **How many items a remembered list has**, **How many different items a remembered list has** or **The total of a remembered list**. Click **Also compare with** to check one value against several.
+
+### Run actions for each item in a list
+
+For a line that contains a list, such as the `LIN` segments of an EDI order or the items inside an XML element, runs the steps inside it once for every item.
+
+- **Repeat for each item in** — **A list in the file** or **A remembered list**.
+- **List** — the key of the list in the file, or the name of the remembered list.
+
+Inside it, **A column or key in the file** refers to the item, not the whole line, so each item can become its own record, such as an order line on the order created just before. This is how one line in the file produces several child records.
+
+### Run a manual flow for each item in a list
+
+Works like **Run actions for each item in a list**, but runs a separate manual flow for each item. You can't add this step from the tree. It appears in configurations that already use it, and can be added in the JSON under **Advanced**. Use **Run actions for each item in a list** for new configurations.
