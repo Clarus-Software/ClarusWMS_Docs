@@ -1,0 +1,104 @@
+---
+title: "Stappen van een importconfiguratie"
+description: "Overzicht van elke stap die u aan een flow in een importconfiguratie kunt toevoegen, waar elke waarde vandaan kan komen, en hoe voorwaarden en takken werken."
+sidebarTitle: "Stappen van een importconfiguratie"
+---
+
+Deze pagina toont elke stap die u aan een flow in een [importconfiguratie](/knowledgebase/nl/integrations/import-configurations) kunt toevoegen, en de opties van elke stap.
+
+<Info>Importconfiguraties zijn in **select beta**, dus ze zijn mogelijk nog niet beschikbaar op uw account.</Info>
+
+## Waar een waarde vandaan kan komen
+
+De meeste stappen halen een waarde ergens vandaan. Kies waarvandaan onder **Waarde halen uit** en vul daarnaast de kolom, sleutel of waarde in:
+
+| Bron | Wat u invult | Voorbeeld |
+|---|---|---|
+| **Een kolom of sleutel in het bestand** | De kolomnaam (CSV met kopregel), de sleutel (XML) of de positie (EDI, CSV zonder kopregel) | `Order Ref` |
+| **Een onthouden waarde** | De naam die een stap **Een waarde onthouden** gebruikte, of een gevonden record en het veld | `account.id` |
+| **Een vaste waarde** | Tekst die op elke regel wordt gebruikt | `GBP` |
+| **Een vast getal** | Een getal dat op elke regel wordt gebruikt | `12.5` |
+| **Ja (true)** / **Nee (false)** | Niets; de waarde is altijd ja of nee | |
+| **Een datum of tijd in woorden** | Een datum of tijd in woorden | `today` |
+
+Wanneer u een veld op een record instelt, kunt u ook de **Soort waarde** kiezen (**Tekst**, **Geheel getal**, **Decimaal getal**, **Ja of nee**, **Datum**, **Datum en tijd** of **Tijd**) en, voor datums, een **Datumnotatie** zoals `%d/%m/%Y`.
+
+## Records zoeken
+
+### Een bestaand record zoeken
+
+Zoekt een record dat al bestaat, zoals een account of product, door velden te vergelijken. Latere stappen gebruiken het door **Een onthouden waarde** te kiezen en het recordtype en veld in te vullen, zoals `account.id`. Gebruik deze stap voordat u een record aanmaakt dat naar een bestaand record moet verwijzen.
+
+- **Recordtype** — waarnaar gezocht wordt.
+- **Zoeken op** — minstens één veld om te vergelijken. Kies voor elk veld hoe het **Komt overeen** (**Is precies**, **Bevat** of **Bevat, ongeacht hoofdletters**) en waar de waarde vandaan komt. Het record moet met elk veld overeenkomen.
+- **Doorgaan als niet gevonden** — met **Ja** gaat de regel door wanneer er geen record overeenkomt, en blijven latere waarden uit dit record leeg. Met **Nee** mislukt de regel en wordt die in de fouten van de import vermeld.
+
+### Overeenkomende records zoeken
+
+Zoekt elk record dat overeenkomt met de velden onder **Zoeken op** en onthoudt ze als lijst, zodat latere stappen ze kunnen tellen of voor elk ervan kunnen herhalen. **Maximaal aantal records** beperkt hoeveel er worden gevonden, van 2 tot en met 101. Laat het leeg voor 101.
+
+### Een onderliggend record zoeken
+
+Zoekt een record dat hoort bij een record dat eerder in de flow is gevonden, zoals een locatie in een magazijn, door een van de velden met een kolom te vergelijken. Kies het **Bovenliggend record**, het **Recordtype**, het **Veld om op te zoeken** en hoe het **Komt overeen**, en de **Kolom of sleutel**.
+
+## Records aanmaken en wijzigen
+
+### Een record aanmaken
+
+Maakt een record van het gekozen **Recordtype** aan en vult elk veld onder **Velden om in te stellen** uit de regel. Klik voor elk veld op **Veld toevoegen**. Clarus toont welke verplichte velden nog ontbreken.
+
+Om in plaats daarvan een bestaand record bij te werken, voegt u een veld `id` toe met het ID van het record, meestal uit een stap **Een bestaand record zoeken**. Voor recordtypes die verwijderen ondersteunen, zoals alternatieve codes, zet u ook `destroy` op **Ja (true)** om het record te verwijderen.
+
+<Accordion title="Recordtypes die u kunt aanmaken">
+  `account_product`, `carrier_alternative_code`, `charge_price`, `collection_address`, `customer`, `delivery_address`, `goods_in_receipt`, `goods_out`, `load`, `location`, `location_group`, `pickface_product`, `product`, `product_alternative_code`, `product_customer_shelf_life`, `product_group`, `product_storage_unit`, `stock`, `stock_account_transfer`, `stock_check`, `stock_hold`, `stock_negative_adjustment`, `stock_release`, `supplier_alternative_code`
+</Accordion>
+
+### Een onderliggend record aanmaken
+
+Maakt een record aan dat hoort bij een record dat eerder in deze flow is aangemaakt, zoals een orderregel op een order. Kies het **Bovenliggend record**, daarna het **Recordtype** en de **Velden om in te stellen**.
+
+| Bovenliggend record | Onderliggende records |
+|---|---|
+| `customer` | `address` |
+| `goods_in_receipt` | `address`, `goods_in_receipt_line` |
+| `goods_out` | `address`, `goods_out_line` |
+| `load` | `load_drop` |
+| `product` | `account_product` |
+
+### Een veld op een aangemaakt record instellen
+
+Wijzigt één veld op het meest recente record van het gekozen type dat in deze flow is aangemaakt. Gebruik het wanneer de waarde uit een latere kolom, een onthouden waarde of een vaste waarde komt. Kies het **Recordtype**, het **Veld** en waar de waarde vandaan komt.
+
+## Waarden onthouden
+
+De eerste drie stappen slaan een waarde op onder de naam die u invult bij **Onthouden als**. Latere stappen gebruiken die door **Een onthouden waarde** te kiezen en die naam in te vullen.
+
+| Stap | Wat het doet |
+|---|---|
+| **Een waarde onthouden** | Slaat de waarde op en vervangt wat er eerder was opgeslagen. |
+| **Tekst toevoegen aan een onthouden waarde** | Voegt de waarde toe aan het einde van de tekst die al is opgeslagen, zodat de tekst met elke regel groeit. Gebruik het om tekst samen te voegen die het bestand over regels verdeelt. Om `ORD1-3` te bouwen uit **Order Ref** en **Line No**, voegt u de kolom toe, dan een vaste `-`, dan de tweede kolom. |
+| **Toevoegen aan een onthouden lijst** | Voegt de waarde toe aan een lijst, één item per regel. Een latere stap kan de hele lijst gebruiken. |
+| **Een waarde op de import opslaan** | Legt een waarde vast op de importrun zelf onder een **Metadatasleutel**, niet op een record, voor support en probleemoplossing. **Als er al een waarde is** bepaalt de keuze tussen **Vervangen** en **Eraan toevoegen**. |
+
+## Voorwaarden en herhalingen
+
+### Acties alleen uitvoeren als een voorwaarde geldt
+
+Voert afhankelijk van de regel de ene of de andere set stappen uit. De stap verschijnt in de boom met een tak **Als** en een tak **Anders**. Klik op **“Anders, als” toevoegen** voor meer takken.
+
+Selecteer een tak om de voorwaarden onder **Wanneer** in te stellen, en voeg daaronder in de boom de stappen toe die de tak uitvoert. De takken worden van boven naar beneden geprobeerd, en de eerste tak waarvan alle voorwaarden gelden, voert zijn stappen uit. **Anders** draait als geen van de takken van toepassing was.
+
+Elke voorwaarde vergelijkt een waarde met een andere met **is gelijk aan**, **is niet gelijk aan**, **is meer dan**, **is minstens**, **is minder dan**, **is hoogstens**, **heeft een waarde** of **is leeg**. Elke kant kan een kolom, een vaste waarde of een onthouden waarde zijn. Voor een onthouden lijst kunt u **Hoeveel items een onthouden lijst heeft**, **Hoeveel verschillende items een onthouden lijst heeft** of **Het totaal van een onthouden lijst** vergelijken. Klik op **Ook vergelijken met** om één waarde met meerdere te vergelijken.
+
+### Acties uitvoeren voor elk item in een lijst
+
+Voert voor een regel die een lijst bevat, zoals de `LIN`-segmenten van een EDI-order of de items in een XML-element, de stappen erin één keer uit voor elk item.
+
+- **Herhaal voor elk item in** — **Een lijst in het bestand** of **Een onthouden lijst**.
+- **Lijst** — de sleutel van de lijst in het bestand, of de naam van de onthouden lijst.
+
+Daarbinnen verwijst **Een kolom of sleutel in het bestand** naar het item, niet naar de hele regel, zodat elk item een eigen record kan worden, zoals een orderregel op de order die net daarvoor is aangemaakt. Zo levert één regel in het bestand meerdere onderliggende records op.
+
+### Een handmatige flow uitvoeren voor elk item in een lijst
+
+Werkt zoals **Acties uitvoeren voor elk item in een lijst**, maar voert voor elk item een aparte handmatige flow uit. U kunt deze stap niet vanuit de boom toevoegen. Hij verschijnt in configuraties die hem al gebruiken, en kan worden toegevoegd in de JSON onder **Geavanceerd**. Gebruik voor nieuwe configuraties **Acties uitvoeren voor elk item in een lijst**.
