@@ -1,0 +1,208 @@
+---
+title: "Standaard importtemplates"
+description: "Download de standaard CSV-templates voor het importeren van orders, pre-receipts, crossdocks, adressen, producten, BOM's, hazardous phrases, voorraadattributen, locaties en productaccounts via SFTP."
+sidebarTitle: "Standaard importtemplates"
+---
+
+Clarus heeft een standaard CSV-template voor elk van de meest gebruikte imports. Download de template, vul één rij per record in en upload het bestand naar uw SFTP-account. Clarus herkent het bestand en maakt de records aan of werkt ze bij.
+
+| Template | Wat het doet | Download |
+|---|---|---|
+| [Orders](#orders) | Maakt verkooporders en hun regels aan | <a href="/images/templates/standard_order_import_template.csv" download>standard_order_import_template.csv</a> |
+| [Pre-receipts](#pre-receipts) | Maakt pre-receipts en hun regels aan | <a href="/images/templates/standard_pre_receipt_import_template.csv" download>standard_pre_receipt_import_template.csv</a> |
+| [Crossdock-pre-receipts](#crossdock-pre-receipts) | Maakt pre-receipts aan die direct doorstromen naar verzending | <a href="/images/templates/standard_pre_receipt_crossdock_import_template.csv" download>standard_pre_receipt_crossdock_import_template.csv</a> |
+| [Adressen](#adressen) | Maakt bezorg- en ophaaladressen aan | <a href="/images/templates/standard_address_import_template.csv" download>standard_address_import_template.csv</a> |
+| [Producten](#producten) | Maakt producten aan of werkt ze bij | <a href="/images/templates/standard_product_import_template.csv" download>standard_product_import_template.csv</a> |
+| [Bills of materials](#bills-of-materials) | Bouwt BOM's uit parent- en child-producten | <a href="/images/templates/standard_product_bom_import.csv" download>standard_product_bom_import.csv</a> |
+| [Hazardous phrases](#hazardous-phrases) | Wijst hazardous phrases toe aan producten of verwijdert ze | <a href="/images/templates/hazardous_phrases_product_assignment.csv" download>hazardous_phrases_product_assignment.csv</a> |
+| [Voorraadattributen](#voorraadattributen) | Werkt beschrijvingen, datums en andere attributen van bestaande voorraad bij | <a href="/images/templates/standard_stock_attributes_update_import_template.csv" download>standard_stock_attributes_update_import_template.csv</a> |
+| [Locaties](#locaties) | Maakt magazijnlocaties aan | <a href="/images/templates/standard_location_import_template.csv" download>standard_location_import_template.csv</a> |
+| [Productaccounts](#productaccounts) | Wijst accounts toe aan producten of trekt ze in | <a href="/images/templates/standard_product_account_assignment.csv" download>standard_product_account_assignment.csv</a> |
+
+Als uw bronsysteem geen van deze indelingen kan aanleveren, zie dan [Maatwerkimports](/knowledgebase/nl/integrations/bespoke-imports).
+
+## Een template gebruiken
+
+<Steps>
+  <Step title="Download de template">
+    Download de template uit de tabel hierboven. Elke template bevat alle kolommen die worden ondersteund. De tabellen hieronder tonen de kolommen die u het meest nodig hebt; laat kolommen die u niet nodig hebt leeg.
+  </Step>
+  <Step title="Vul uw gegevens in">
+    Laat de kopregel precies zoals die is en voeg één rij per record toe. Elke code die u invult, zoals een magazijn-, account- of productcode, moet al in Clarus bestaan, anders mislukt die rij.
+  </Step>
+  <Step title="Opslaan en uploaden">
+    Sla het bestand op als **CSV** en upload het naar uw SFTP-account. Zie [SFTP-overzicht](/knowledgebase/nl/integrations/use-sftp-for-imports) voor verbinden.
+  </Step>
+  <Step title="Controleer het resultaat">
+    Ga in het linkermenu naar **Importen** > **Importbestanden** om te zien of het bestand is verwerkt en, zo niet, waarom. Zie [Importlogs](/knowledgebase/nl/troubleshooting/import-logs).
+  </Step>
+</Steps>
+
+## Orders en ontvangsten
+
+### Orders
+
+Maakt verkooporders aan. Elke rij is één orderregel. Opeenvolgende rijen met dezelfde `order_reference` worden regels op dezelfde order, dus houd de rijen van een order bij elkaar.
+
+| Veld | Verplicht | Beschrijving |
+|---|---|---|
+| `order_reference` | Ja | Unieke identificatie van de order |
+| `warehouse_code` | Ja | Magazijn waaruit de order wordt verzonden |
+| `account_code` | Ja | Account waartoe de order behoort |
+| `customer_code` | Ja | Klant gekoppeld aan de order |
+| `expected_date_of_dispatch` | Ja | Wanneer de order naar verwachting wordt verzonden |
+| `address1`–`address5`, `postcode`, `country_code` | Ja | Bezorgadres. U kunt in plaats daarvan de `address_code` of `address_reference` van een bestaand bezorgadres opgeven |
+| `product_code` | Ja | Besteld product |
+| `quantity` | Ja | Hoeveelheid van het product |
+| `carrier_code` | Nee | Vervoerder voor de order |
+| `notes` | Nee | Extra notities bij de order |
+| `load_reference` | Voorwaardelijk | Verplicht als u ladingen gebruikt |
+| `pick_reference` | Voorwaardelijk | Verplicht als u picklijsten gebruikt |
+| `alt_line_number` | Nee | Regelnummer uit uw eigen systeem |
+
+<Note>De minimaal verplichte velden kunnen per implementatie verschillen. Als uw configuratie afwijkt van de tabel hierboven, bevestigt uw implementatieconsultant welke velden uw feed nodig heeft.</Note>
+
+### Pre-receipts
+
+Maakt pre-receipts aan. Elke rij is één ontvangstregel. Opeenvolgende rijen met dezelfde `receipt_reference` worden regels op dezelfde ontvangst, dus houd de rijen van een ontvangst bij elkaar. Deze import maakt alleen nieuwe pre-receipts aan en kan bestaande niet bijwerken.
+
+| Veld | Verplicht | Beschrijving |
+|---|---|---|
+| `receipt_reference` | Ja | Uw referentie voor de ontvangst |
+| `warehouse_code` | Ja | Magazijn dat de voorraad ontvangt |
+| `account_code` | Ja | Account waartoe de voorraad behoort |
+| `expected_date_of_receipt` | Ja | Wanneer de ontvangst wordt verwacht |
+| `product_code` | Ja | Ontvangen product |
+| `item_quantity` | Ja | Aantal items per opslagunit |
+| `storage_unit_quantity` | Ja | Aantal opslagunits |
+| `supplier_code` | Nee | Leverancier van de voorraad |
+| `notes` | Nee | Extra informatie |
+| `line_string1` | Nee | Batchnummer (`line_string2`–`5` zijn vrije velden) |
+| `line_datetime1` | Nee | Verkoopdatum (`line_datetime2`–`5` zijn vrije velden) |
+| `alt_line_number` / `alt_line_reference` / `alt_line_note` | Nee | Regelgegevens uit uw eigen systeem |
+
+### Crossdock-pre-receipts
+
+Een crossdock-pre-receipt stroomt **direct door naar verzending** in plaats van te worden weggezet in voorraad. De template is de [pre-receipt-template](#pre-receipts) met extra kolommen voor de uitgaande order, zodat elke rij zowel de ontvangst- als de verzendgegevens bevat.
+
+| Veld | Beschrijving |
+|---|---|
+| `receipt_type` | Ingesteld op `crossdock` |
+| `quantity_dimension` | Eenheid van de `item_quantity` |
+| `expected_date_of_dispatch` | Wanneer de crossdock-voorraad moet worden verzonden |
+| `goods_out_reference` | Referentie voor de aangemaakte uitgaande order |
+| `address_1`–`address_5`, `postcode`, `country_code`, … | Waar de crossdock-voorraad naartoe gaat |
+
+De ontvangstkolommen (`receipt_reference`, `account_code`, `warehouse_code`, `expected_date_of_receipt`, `product_code`, `item_quantity`) werken zoals in de pre-receipt-template.
+
+### Adressen
+
+Maakt bezorg- en ophaaladressen voor een account aan.
+
+| Veld | Beschrijving |
+|---|---|
+| `code` | Unieke adrescode |
+| `address_type` | `DeliveryAddress` of `CollectionAddress` |
+| `name` | Naam van contactpersoon of ontvanger |
+| `address_1`–`address_5` | Adresregels |
+| `postcode` | Postcode |
+| `country` | ISO 3166-1 alpha-2-landcode, zoals `GB` |
+| `account_code` | Account waartoe het adres behoort |
+
+Contactgegevens (`phone_number`, `email_address`) en `external_system_reference1`–`3` staan ook in de template. Om in te stellen wanneer orders naar een bezorgadres naar verwachting worden verzonden, voegt u een kolom `expected_dispatch_time` toe. Voor het afzonderlijk beheren van adressen, zie [Bezorgadressen](/knowledgebase/nl/outbound/delivery-addresses) en [Ophaaladressen](/knowledgebase/nl/outbound/collection-addresses).
+
+## Producten en voorraad
+
+### Producten
+
+Maakt producten aan, één per rij.
+
+| Veld | Verplicht | Beschrijving |
+|---|---|---|
+| `Code` | Ja | Unieke productcode |
+| `Description` | Ja | Korte beschrijving |
+| `Long Description` | Ja | Uitgebreide beschrijving |
+| `Account Code` | Nee | Account waaraan het product wordt gekoppeld |
+| `allow_update` | Nee | `yes` om het product bij te werken als er al een product met deze code bestaat |
+| `Barcode` | Aanbevolen | Barcode voor scannen |
+| `Weight Per Unit` / `Height Per Unit` / `Width Per Unit` / `Length Per Unit` | Nee | Afmetingen van elke unit |
+| `Value Per Unit` | Nee | Waarde van elke unit |
+| `Stop` | Nee | Voorkomt dat het product wordt gebruikt |
+| `Obsolete` | Nee | Markeert het product als niet meer in gebruik |
+| `Is New Product` | Nee | Markeert het product als nieuw toegevoegd |
+| `External System Reference 1`–`3` | Nee | Referenties uit uw eigen systeem |
+| `Manufacturer SKU` | Nee | De eigen code van de fabrikant voor het product, die bij leveringen in de EU naar de vervoerder wordt verzonden. Zie [EU-productidentificaties](/knowledgebase/nl/products-and-stock/eu-product-identifiers) |
+
+De template bevat ook kolommen voor case-, inner- en outer-configuraties, opslagunits, pickfaces en gevaarlijke-stoffeninformatie.
+
+<Tip>Neem de **Barcode** op, ook al is die niet verplicht, zodat het product kan worden gescand.</Tip>
+
+<Warning>Als er al een product met dezelfde code bestaat en `allow_update` niet `yes` is, mislukt die rij in plaats van het bestaande product te overschrijven.</Warning>
+
+### Bills of materials
+
+Bouwt bills of materials (BOM's). Elke rij koppelt één child-component aan het parent-product, dus een BOM met meerdere componenten beslaat meerdere rijen met hetzelfde parent.
+
+| Veld | Beschrijving |
+|---|---|
+| `parent_product_code` | Het eindproduct dat de BOM bouwt |
+| `child_product_code` | Een component dat in het parent gaat |
+| `quantity` | Hoeveel van het child nodig zijn |
+| `output_quantity` | Hoeveel van het parent de BOM oplevert |
+| `assemble_on_pick` | `TRUE` om de kit tijdens het picken te assembleren (zie [Een kit aanmaken](/knowledgebase/nl/advanced/create-a-kit)); `FALSE` voor assemblage via werkorder |
+
+Wilt u een BOM handmatig bouwen, zie dan [Bill of Materials](/knowledgebase/nl/products-and-stock/create-a-bill-of-materials-bom).
+
+### Hazardous phrases
+
+Wijst hazardous phrases, zoals `H301`, toe aan producten of verwijdert ze. Elke rij koppelt één phrase aan één product, dus voeg een rij per phrase toe.
+
+| Veld | Beschrijving |
+|---|---|
+| `Product Code` | Het bij te werken product |
+| `Hazardous Phrase Code` | De phrase om toe te wijzen of te verwijderen, zoals `H301` |
+| `Operation` | `ASSIGN` om de phrase toe te voegen, of `UNASSIGN` om die te verwijderen |
+
+### Voorraadattributen
+
+Werkt de gegevens bij van voorraad die u al hebt, zoals beschrijvingen, datums en vrije velden. Alleen de kolommen die u invult worden gewijzigd; lege kolommen blijven zoals ze zijn.
+
+| Veld | Verplicht | Beschrijving |
+|---|---|---|
+| `storage_unit_reference` | Ja | De opslagunit met de voorraad die u wilt bijwerken |
+| `product_code` | Nee | Het product, om de voorraad van één product in een gemengde opslagunit te kiezen |
+| `stock_description` | Nee | Nieuwe beschrijving van de voorraad |
+| `fifo_date` | Nee | Nieuwe FIFO-datum (vervaldatum) |
+| `string1`–`5`, `integer1`–`5`, `datetime1`–`5`, `boolean1`–`5` | Nee | Vrije voorraadattributen |
+
+Vul datums in volgens de notatie van uw systeem, meestal `yyyy-mm-dd`.
+
+## Inrichting
+
+### Locaties
+
+Maakt magazijnlocaties aan. Dat is sneller dan ze één voor één toevoegen wanneer u een nieuw magazijn of een nieuwe zone inricht.
+
+| Veld | Beschrijving |
+|---|---|
+| `Code` | Unieke locatiecode |
+| `Warehouse Code` | Magazijn waartoe de locatie behoort |
+| `Location Type` | Bijvoorbeeld `PICK` |
+| `Zone` / `Aisle` / `Column` / `Row` / `Slot` | Positie in het magazijn |
+| `Walk Sequence` | Volgorde in de pickroute |
+| `Check Digit` | Optioneel controlecijfer voor de locatie |
+| `Allow Putaway` / `Allow Picking` | Of de locatie hiervoor mag worden gebruikt |
+| `Active` | Of de locatie in gebruik is |
+| `Is Pickface` | Of de locatie een pickface is |
+
+Capaciteitslimieten (`Max Pallets`, `Max Items`, `Max Weight`, `Max Height`, …) en mengregels (`Mix Accounts`, `Mix Products`, `Mix Batches`, …) staan ook in de template. Voor locatietypen en het afzonderlijk aanmaken van locaties, zie [Een locatie aanmaken](/knowledgebase/nl/warehouse-setup/create-a-location).
+
+### Productaccounts
+
+Wijst accounts toe aan producten of trekt ze in. Elke rij behandelt één account voor één product, dus voeg een rij per account toe.
+
+| Veld | Beschrijving |
+|---|---|
+| `Product Code` | Het bij te werken product |
+| `Account Code` | Het account om toe te wijzen of in te trekken |
+| `Operation` | `ASSIGN` om het account toe te voegen, of `UNASSIGN` om het te verwijderen |
