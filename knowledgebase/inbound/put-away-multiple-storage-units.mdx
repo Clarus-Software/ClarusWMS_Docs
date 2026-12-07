@@ -1,0 +1,184 @@
+---
+title: "Put Away Multiple Storage Units in One Trip"
+description: "Scan several storage units into a put away group on the HHD, then put the whole group away to one location or each unit to its own location. Covers the warehouse group limit, location checks, and reassigning or cancelling groups from the Jobs screen."
+sidebarTitle: "Put Away Multiple Storage Units"
+---
+
+Multi-scan put away lets an operator tell the HHD "I have all of these with me" before they move. They scan every storage unit they are carrying into a **put away group**, check the list, and then put the group away in one of two ways:
+
+| Option | Use it when | What happens |
+|---|---|---|
+| **To One Location** | Several labelled storage units sit on one physical pallet and go to the same place, such as a re-palletised load or boxed furniture with a label per box. | Scan the destination once and every storage unit in the group is put away there in one confirmation. Ten units take 11 scans instead of 20. |
+| **To Multiple Locations** | A truck carries several pallets, each going to its own location. | Work through the group drop by drop. Each storage unit is put away as soon as you confirm its location, so stock records always match the floor. |
+
+Nothing moves while the group is being built. Stock stays at its goods in location until a put away location is confirmed, exactly as it would with a single-scan put away.
+
+<Info>
+The put away group processes are HHD processes that can be added to your HHD implementation. Sites that don't add them see no change to their existing put away flows.
+</Info>
+
+## Set the group limit for a warehouse
+
+Each warehouse can cap how many storage units an operator can put in one group, so a group matches what their equipment can carry (for example, one or two for a standard forklift, more for a multi-pallet handler).
+
+<Steps>
+  <Step title="Open the warehouse">
+    Go to **Warehouses** and open the warehouse you want to configure.
+  </Step>
+  <Step title="Enter the limit">
+    In the **Putaway** panel, under **Multi-Scan**, enter a whole number in **Maximum Storage Units in a Group**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The limit applies to every group started in that warehouse.
+  </Step>
+</Steps>
+
+Leave the field blank for no maximum; blank is the default. When a group reaches the limit, further scans are refused with *"The putaway group has reached the warehouse's storage unit limit."* The HHD shows the running count against the limit, for example **4 storage units in the group (limit 6)**.
+
+## Build a put away group on the HHD
+
+On the HHD, go to **Put Away** › **Put Away Multiple**. Choose **To One Location** or **To Multiple Locations**, then choose which storage units the group can take:
+
+- **Any Storage Unit** — any storage unit with an open put away task.
+- **By Goods In Receipt** — scan or enter a goods in receipt reference first. Only storage units from that receipt can join the group.
+- **By Account** — choose an account first. Only that account's storage units can join the group.
+
+<Steps>
+  <Step title="Scan storage units">
+    The **Put Away Multiple** screen shows how many storage units are in the group, the receipt or account the group is restricted to, and a suggested **Next Storage Unit** to collect. Scan the suggested storage unit or any other one for the group, then press **Add >**. Each accepted storage unit appears in the list below with its product, quantity and suggested **Put Away To** location.
+  </Step>
+  <Step title="Finish scanning">
+    When everything you are carrying is in the list, press **Finished Scanning >**.
+  </Step>
+  <Step title="Review the group">
+    The **Review Group** screen lists every storage unit in the group. From here you can:
+    - press **Remove** next to a storage unit that was scanned by mistake
+    - press **< Scan More** to add a storage unit you missed
+    - press **Cancel Group** to abandon the group (see [Cancelling a group](#cancelling-a-group))
+    - press **Confirm Group >** to move on to putting the group away
+  </Step>
+</Steps>
+
+### Checks on each scan
+
+Every scan is checked before the storage unit joins the group. If a check fails, the HHD shows the message below and the scan is ignored.
+
+| Situation | Message |
+|---|---|
+| The storage unit has no open put away task | Storage unit has no open putaway task. |
+| The storage unit isn't from the receipt or account the group was started for | Storage unit does not match the account or receipt chosen for this putaway group. |
+| The storage unit is in a different product location group from the units already in the group (for example, frozen with ambient) | Storage unit is in a different product location group from the storage units already in this putaway group. |
+| The storage unit is already in this group | Storage unit was already added to a job. |
+| The storage unit is in another operator's group | Storage unit is already in *username*'s putaway group. |
+| The group has reached the warehouse limit | The putaway group has reached the warehouse's storage unit limit. |
+
+<Note>
+A storage unit carrying put away tasks for more than one product joins the group as one storage unit. Removing it removes all of its tasks from the group.
+</Note>
+
+## Put the group away to one location
+
+After **Confirm Group >** on a **To One Location** group:
+
+<Steps>
+  <Step title="Scan the location">
+    The HHD lists the group with each storage unit's suggested location. Go with a suggestion, or scan a different location if you can see a better one, then press **Next >**.
+  </Step>
+  <Step title="Respond to any warnings">
+    The location is checked for the whole group combined (see [Location checks](#location-checks)). If there are warnings, read them and press **Put Away Anyway >** to continue, or **< Back** to scan another location.
+  </Step>
+  <Step title="Done">
+    Every storage unit in the group is recorded at that location and every put away task in the group is completed in one action. The **Group Put Away** screen confirms it. Press **Start Another Group >** or **Finish**.
+  </Step>
+</Steps>
+
+## Put the group away to multiple locations
+
+After **Confirm Group >** on a **To Multiple Locations** group:
+
+<Steps>
+  <Step title="Choose the next storage unit">
+    The HHD shows **Group Progress** (how many are still to put away) and lists every storage unit left in the group with its suggested location, sorted by location. Choose the one that suits your route and press **Put Away This Unit >**. You don't have to follow a fixed order, and you can leave a storage unit and come back to it later.
+  </Step>
+  <Step title="Scan its location">
+    The HHD shows the storage unit, product, quantity, where it is coming from and its suggested location. Scan the location you are putting it in and press **Next >**.
+  </Step>
+  <Step title="Respond to any warnings">
+    A location that matches the suggestion is accepted straight away. Any other location is checked (see [Location checks](#location-checks)); press **Put Away Anyway >** or **< Back**.
+  </Step>
+  <Step title="Repeat until the group is complete">
+    That storage unit is put away and its task completed on its own. Press **Next Storage Unit >** to carry on, or **Finish Later** to stop and come back. When every storage unit is put away, the **Group Put Away** screen confirms the group is complete.
+  </Step>
+</Steps>
+
+From the storage unit list you can also press **Scan More Units >** to add more storage units to the group.
+
+## Location checks
+
+When the location you scan isn't the suggested location for a storage unit, it is checked against the same location rules as a single put away. For **To One Location** the checks cover every storage unit in the group together.
+
+**Blocked** — the HHD shows *"This location cannot be used to put away these storage units."* and you must scan another location when the location:
+- is inactive, or doesn't allow put away
+- is in a different warehouse
+- doesn't accept the storage unit's type
+- isn't in a location group allowed for the product or account
+- is a pick and drop location (see [Pick and Drop Locations](/knowledgebase/warehouse-setup/pick-and-drop-locations))
+
+**Warnings** — you can choose **Put Away Anyway >** or **< Back** when:
+- the group would go over the location's weight limit: *"Putting the group here would exceed the location weight limit of 500 kg by 40 kg."*
+- the group would go over the location's height limit: *"…exceed the location height limit of 2.2 m by 0.3 m."* Heights assume the storage units are stacked on top of each other, and the limit allows for the location's safety clearance.
+- the location already holds other stock: *"The location already holds 3 stock: …"* followed by the products and storage units already there. The group's own storage units don't count.
+
+Warnings never block. Each warning that applied when a group was put away is recorded in the event log, whether or not the operator went ahead.
+
+## Leaving and resuming a group
+
+Each operator can have one put away group in progress per warehouse, and it is kept if the run is interrupted by a lost signal, a flat battery, a break or the end of a shift.
+
+- Storage units already put away stay put away. The rest stay at their goods in location with their tasks still in the group.
+- To pick up where you left off, go to **Put Away Multiple** › **Continue Current Group**. The HHD shows your group, and you can choose **Put Away To One Location >** or **Put Away To Multiple Locations >**, or cancel the group.
+- If you start a new group while one is already in progress, the HHD tells you so and offers **Continue Current Group >**.
+
+## Cancelling a group
+
+On the HHD, press **Cancel Group** from the review screen or **Continue Current Group**. The HHD warns how many storage units will be released; press **Cancel Group >** to confirm or **< Keep Group** to go back.
+
+Cancelling releases every storage unit not yet put away, so its put away task is available again for anyone. Storage units already put away from the group stay where they were put.
+
+## Managing groups from the Jobs screen
+
+Each put away group is a **Multi-Scan Putaway** job, visible on the **Jobs** screen with the operator it belongs to and its status. While a group is in progress, its storage units belong to that operator: anyone else who scans one is blocked with a message naming who has it.
+
+If an operator can't finish a group, a supervisor or admin with permission to manage jobs can free it up:
+
+<Steps>
+  <Step title="Select the job">
+    Go to **Jobs** and tick the **Multi-Scan Putaway** job.
+  </Step>
+  <Step title="Choose an action">
+    Open **Job Controls** and choose:
+    - **Reassign Job** — choose the operator in **Select HHD User** and click **Confirm**. That operator picks the group up through **Continue Current Group**. An operator who already has a group in progress in that warehouse can't take on another one.
+    - **Cancel Job** — confirm to cancel the group. This has the same effect as cancelling on the HHD.
+  </Step>
+</Steps>
+
+### Put away tasks in a group
+
+Put away tasks in a group show a status of **Claimed** on the **Tasks** screen. They can't be completed, changed or reassigned from the frontend while the group holds them; the error is *"This put away task is in a multi-scan put away group and can only be changed from that group."* Reassign or cancel the group from the **Jobs** screen instead.
+
+A put away completed by a group can't be uncompleted until the whole group is finished or cancelled.
+
+<AccordionGroup>
+  <Accordion title="Can a group mix storage units from different accounts?">
+    Yes, when the group was started with **Any Storage Unit**. Start the group **By Account** or **By Goods In Receipt** to keep it to one account or receipt.
+  </Accordion>
+  <Accordion title="Can I add a storage unit after confirming the group?">
+    On **To Multiple Locations**, yes: press **Scan More Units >** from the storage unit list. On **To One Location**, go back to the review screen with **< Scan More** before scanning the location.
+  </Accordion>
+  <Accordion title="Does stock move while the group is being built?">
+    No. Storage units stay at their goods in location, with stock status unchanged, until a put away location is confirmed for them.
+  </Accordion>
+  <Accordion title="Does multi-scan work for transfers, picking or replenishment?">
+    No. Multi-scan put away covers put away tasks from goods in receipts.
+  </Accordion>
+</AccordionGroup>
