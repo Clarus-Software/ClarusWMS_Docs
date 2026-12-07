@@ -1,0 +1,208 @@
+---
+title: "Standard Import Templates"
+description: "Download the standard CSV templates for importing orders, pre-receipts, crossdocks, addresses, products, BOMs, hazardous phrases, stock attributes, locations and product accounts over SFTP."
+sidebarTitle: "Standard Import Templates"
+---
+
+Clarus has a standard CSV template for each of the most common imports. Download the template, fill in one row per record, and upload it to your SFTP account. Clarus recognises the file and creates or updates the records.
+
+| Template | What it does | Download |
+|---|---|---|
+| [Orders](#orders) | Creates sales orders and their lines | <a href="/images/templates/standard_order_import_template.csv" download>standard_order_import_template.csv</a> |
+| [Pre-receipts](#pre-receipts) | Creates pre-receipts and their lines | <a href="/images/templates/standard_pre_receipt_import_template.csv" download>standard_pre_receipt_import_template.csv</a> |
+| [Crossdock pre-receipts](#crossdock-pre-receipts) | Creates pre-receipts that flow straight through to dispatch | <a href="/images/templates/standard_pre_receipt_crossdock_import_template.csv" download>standard_pre_receipt_crossdock_import_template.csv</a> |
+| [Addresses](#addresses) | Creates delivery and collection addresses | <a href="/images/templates/standard_address_import_template.csv" download>standard_address_import_template.csv</a> |
+| [Products](#products) | Creates or updates products | <a href="/images/templates/standard_product_import_template.csv" download>standard_product_import_template.csv</a> |
+| [Bills of materials](#bills-of-materials) | Builds BOMs from parent and child products | <a href="/images/templates/standard_product_bom_import.csv" download>standard_product_bom_import.csv</a> |
+| [Hazardous phrases](#hazardous-phrases) | Assigns or removes hazardous phrases on products | <a href="/images/templates/hazardous_phrases_product_assignment.csv" download>hazardous_phrases_product_assignment.csv</a> |
+| [Stock attributes](#stock-attributes) | Updates descriptions, dates and other attributes on existing stock | <a href="/images/templates/standard_stock_attributes_update_import_template.csv" download>standard_stock_attributes_update_import_template.csv</a> |
+| [Locations](#locations) | Creates warehouse locations | <a href="/images/templates/standard_location_import_template.csv" download>standard_location_import_template.csv</a> |
+| [Product accounts](#product-accounts) | Assigns or unassigns accounts on products | <a href="/images/templates/standard_product_account_assignment.csv" download>standard_product_account_assignment.csv</a> |
+
+If your source system can't produce one of these layouts, see [Bespoke Imports](/knowledgebase/integrations/bespoke-imports).
+
+## Using a template
+
+<Steps>
+  <Step title="Download the template">
+    Download the template from the table above. Each template includes every column it supports. The tables below list the ones you need most; leave any column you don't need blank.
+  </Step>
+  <Step title="Fill in your data">
+    Keep the header row exactly as it is, and add one row per record. Any code you enter, such as a warehouse, account or product code, must already exist in Clarus, or that row fails.
+  </Step>
+  <Step title="Save and upload">
+    Save the file as **CSV** and upload it to your SFTP account. See [SFTP Overview](/knowledgebase/integrations/use-sftp-for-imports) for how to connect.
+  </Step>
+  <Step title="Check the result">
+    In the left-hand menu, go to **Imports** > **Import Files** to see whether the file processed and, if not, why. See [Import Logs](/knowledgebase/troubleshooting/import-logs).
+  </Step>
+</Steps>
+
+## Orders and receipts
+
+### Orders
+
+Creates sales orders. Each row is one order line. Consecutive rows with the same `order_reference` become lines on the same order, so keep each order's rows together.
+
+| Field | Required | Description |
+|---|---|---|
+| `order_reference` | Yes | Unique identifier for the order |
+| `warehouse_code` | Yes | Warehouse the order is dispatched from |
+| `account_code` | Yes | Account the order belongs to |
+| `customer_code` | Yes | Customer linked to the order |
+| `expected_date_of_dispatch` | Yes | When the order is expected to ship |
+| `address1`–`address5`, `postcode`, `country_code` | Yes | Delivery address. Instead, you can give the `address_code` or `address_reference` of an existing delivery address |
+| `product_code` | Yes | Product being ordered |
+| `quantity` | Yes | Quantity of the product |
+| `carrier_code` | No | Carrier for the order |
+| `notes` | No | Extra notes about the order |
+| `load_reference` | Conditional | Required if you use loads |
+| `pick_reference` | Conditional | Required if you use picking lists |
+| `alt_line_number` | No | Line number from your own system |
+
+<Note>The exact minimum required fields can vary by deployment. If your setup differs from the table above, your implementation consultant will confirm which fields your feed needs.</Note>
+
+### Pre-receipts
+
+Creates pre-receipts. Each row is one receipt line. Consecutive rows with the same `receipt_reference` become lines on the same receipt, so keep each receipt's rows together. This import only creates new pre-receipts and can't update existing ones.
+
+| Field | Required | Description |
+|---|---|---|
+| `receipt_reference` | Yes | Your reference for the receipt |
+| `warehouse_code` | Yes | Warehouse receiving the stock |
+| `account_code` | Yes | Account the stock belongs to |
+| `expected_date_of_receipt` | Yes | When the receipt is expected |
+| `product_code` | Yes | Product being received |
+| `item_quantity` | Yes | Quantity of items per storage unit |
+| `storage_unit_quantity` | Yes | Number of storage units |
+| `supplier_code` | No | Supplier of the stock |
+| `notes` | No | Any extra information |
+| `line_string1` | No | Batch number (`line_string2`–`5` are custom fields) |
+| `line_datetime1` | No | Sell-by date (`line_datetime2`–`5` are custom fields) |
+| `alt_line_number` / `alt_line_reference` / `alt_line_note` | No | Line details from your own system |
+
+### Crossdock pre-receipts
+
+A crossdock pre-receipt flows **straight through to dispatch** rather than being put away into stock. The template is the [pre-receipt template](#pre-receipts) with extra columns for the outbound order, so each row carries both the receipt and the dispatch details.
+
+| Field | Description |
+|---|---|
+| `receipt_type` | Set to `crossdock` |
+| `quantity_dimension` | Unit of the `item_quantity` |
+| `expected_date_of_dispatch` | When the crossdocked stock should ship |
+| `goods_out_reference` | Reference for the outbound order created |
+| `address_1`–`address_5`, `postcode`, `country_code`, … | Where the crossdocked stock is sent |
+
+The receipt columns (`receipt_reference`, `account_code`, `warehouse_code`, `expected_date_of_receipt`, `product_code`, `item_quantity`) work as they do in the pre-receipt template.
+
+### Addresses
+
+Creates delivery and collection addresses for an account.
+
+| Field | Description |
+|---|---|
+| `code` | Unique address code |
+| `address_type` | `DeliveryAddress` or `CollectionAddress` |
+| `name` | Contact or recipient name |
+| `address_1`–`address_5` | Address lines |
+| `postcode` | Postcode |
+| `country` | ISO 3166-1 alpha-2 country code, such as `GB` |
+| `account_code` | Account the address belongs to |
+
+Contact details (`phone_number`, `email_address`) and `external_system_reference1`–`3` are also in the template. To set when orders to a delivery address are expected to dispatch, add an `expected_dispatch_time` column. To manage addresses one at a time, see [Delivery Addresses](/knowledgebase/outbound/delivery-addresses) and [Collection Addresses](/knowledgebase/outbound/collection-addresses).
+
+## Products and stock
+
+### Products
+
+Creates products, one per row.
+
+| Field | Required | Description |
+|---|---|---|
+| `Code` | Yes | Unique product code |
+| `Description` | Yes | Short description |
+| `Long Description` | Yes | Detailed description |
+| `Account Code` | No | Account to link the product to |
+| `allow_update` | No | `yes` to update the product if one with this code already exists |
+| `Barcode` | Recommended | Barcode for scanning |
+| `Weight Per Unit` / `Height Per Unit` / `Width Per Unit` / `Length Per Unit` | No | Dimensions of each unit |
+| `Value Per Unit` | No | Value of each unit |
+| `Stop` | No | Stops the product from being used |
+| `Obsolete` | No | Marks the product as no longer used |
+| `Is New Product` | No | Marks the product as newly added |
+| `External System Reference 1`–`3` | No | References from your own system |
+| `Manufacturer SKU` | No | The manufacturer's own code for the product, sent to the carrier for EU deliveries. See [EU product identifiers](/knowledgebase/products-and-stock/eu-product-identifiers) |
+
+The template also has columns for case, inner and outer configurations, storage units, pickfaces and hazardous information.
+
+<Tip>Include the **Barcode** even though it isn't required, so the product can be scanned.</Tip>
+
+<Warning>If a product with the same code already exists and `allow_update` isn't `yes`, that row fails rather than overwriting the existing product.</Warning>
+
+### Bills of materials
+
+Builds bills of materials (BOMs). Each row links one child component to its parent product, so a BOM with several components spans several rows with the same parent.
+
+| Field | Description |
+|---|---|
+| `parent_product_code` | The finished product the BOM builds |
+| `child_product_code` | A component that goes into the parent |
+| `quantity` | How many of the child are needed |
+| `output_quantity` | How many of the parent the BOM produces |
+| `assemble_on_pick` | `TRUE` to assemble the kit during picking (see [Create a Kit](/knowledgebase/advanced/create-a-kit)); `FALSE` for works-order assembly |
+
+To build a BOM by hand, see [Bill of Materials](/knowledgebase/products-and-stock/create-a-bill-of-materials-bom).
+
+### Hazardous phrases
+
+Assigns hazardous phrases, such as `H301`, to products or removes them. Each row links one phrase to one product, so add a row for each phrase.
+
+| Field | Description |
+|---|---|
+| `Product Code` | The product to update |
+| `Hazardous Phrase Code` | The phrase to assign or remove, such as `H301` |
+| `Operation` | `ASSIGN` to add the phrase, or `UNASSIGN` to remove it |
+
+### Stock attributes
+
+Updates the details of stock you already hold, such as descriptions, dates and custom fields. Only the columns you fill in are changed; blank columns are left as they are.
+
+| Field | Required | Description |
+|---|---|---|
+| `storage_unit_reference` | Yes | The storage unit holding the stock to update |
+| `product_code` | No | The product, to pick out one product's stock in a mixed storage unit |
+| `stock_description` | No | New description for the stock |
+| `fifo_date` | No | New FIFO (expiry) date |
+| `string1`–`5`, `integer1`–`5`, `datetime1`–`5`, `boolean1`–`5` | No | Custom stock attributes |
+
+Enter dates in the format your system uses, typically `yyyy-mm-dd`.
+
+## Setup
+
+### Locations
+
+Creates warehouse locations, which is quicker than adding them by hand when you set up a new warehouse or zone.
+
+| Field | Description |
+|---|---|
+| `Code` | Unique location code |
+| `Warehouse Code` | Warehouse the location belongs to |
+| `Location Type` | For example `PICK` |
+| `Zone` / `Aisle` / `Column` / `Row` / `Slot` | Position in the warehouse |
+| `Walk Sequence` | Order in the pick walk |
+| `Check Digit` | Optional location check digit |
+| `Allow Putaway` / `Allow Picking` | Whether the location can be used for each |
+| `Active` | Whether the location is in use |
+| `Is Pickface` | Whether the location is a pickface |
+
+Capacity limits (`Max Pallets`, `Max Items`, `Max Weight`, `Max Height`, …) and mixing rules (`Mix Accounts`, `Mix Products`, `Mix Batches`, …) are also in the template. For location types and creating locations one at a time, see [Create a Location](/knowledgebase/warehouse-setup/create-a-location).
+
+### Product accounts
+
+Assigns accounts to products or unassigns them. Each row handles one account for one product, so add a row for each account.
+
+| Field | Description |
+|---|---|
+| `Product Code` | The product to update |
+| `Account Code` | The account to assign or unassign |
+| `Operation` | `ASSIGN` to add the account, or `UNASSIGN` to remove it |

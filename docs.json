@@ -137,7 +137,6 @@
                       "knowledgebase/accounts/reason-codes",
                       "knowledgebase/accounts/use-reason-codes",
                       "knowledgebase/accounts/short-order-lines",
-                      "knowledgebase/accounts/account-assignments",
                       "knowledgebase/advanced/use-templates"
                     ],
                     "public": true
@@ -154,7 +153,6 @@
                         "pages": [
                           "knowledgebase/warehouse-setup/create-a-location",
                           "knowledgebase/warehouse-setup/pick-and-drop-locations",
-                          "knowledgebase/warehouse-setup/location-import",
                           "knowledgebase/warehouse-setup/location-groups",
                           "knowledgebase/warehouse-setup/location-check-digits",
                           "knowledgebase/warehouse-setup/warehouse-map-locations",
@@ -215,13 +213,10 @@
                 "pages": [
                   "knowledgebase/products-and-stock/add-new-products",
                   "knowledgebase/advanced/serial-number-tracking",
-                  "knowledgebase/products-and-stock/product-import",
                   "knowledgebase/products-and-stock/use-product-groups",
                   "knowledgebase/products-and-stock/multi-account-products",
                   "knowledgebase/products-and-stock/product-storage-units",
                   "knowledgebase/products-and-stock/create-a-bill-of-materials-bom",
-                  "knowledgebase/products-and-stock/bom-import",
-                  "knowledgebase/products-and-stock/hazardous-phrase-assignment",
                   "knowledgebase/products-and-stock/destination-customs-overrides",
                   "knowledgebase/products-and-stock/eu-product-identifiers",
                   {
@@ -232,7 +227,6 @@
                       "knowledgebase/products-and-stock/stock-balance",
                       "knowledgebase/products-and-stock/stock-check",
                       "knowledgebase/products-and-stock/stock-batch-columns",
-                      "knowledgebase/products-and-stock/sftp-stock-attributes",
                       "knowledgebase/products-and-stock/transfer-stock-or-pallets",
                       "knowledgebase/products-and-stock/perform-a-warehouse-transfer",
                       "knowledgebase/products-and-stock/mixed-pallets",
@@ -280,8 +274,6 @@
                     "expanded": false,
                     "pages": [
                       "knowledgebase/inbound/book-goods-in",
-                      "knowledgebase/inbound/pre-receipt-import",
-                      "knowledgebase/inbound/crossdock-pre-receipt-import",
                       "knowledgebase/inbound/pre-receipt-putaway-labels",
                       "knowledgebase/inbound/guided-putaway-rules",
                       "knowledgebase/inbound/put-away-products-via-groups",
@@ -314,8 +306,7 @@
                           "knowledgebase/outbound/create-a-sales-order",
                           "knowledgebase/outbound/create-a-sales-order-without-selecting-a-warehouse",
                           "knowledgebase/outbound/amend-order-line-quantities",
-                          "knowledgebase/outbound/pre-allocate-stock",
-                          "knowledgebase/outbound/order-import"
+                          "knowledgebase/outbound/pre-allocate-stock"
                         ],
                         "public": true
                       },
@@ -347,7 +338,6 @@
                           "knowledgebase/outbound/dispatching-loads",
                           "knowledgebase/outbound/delivery-addresses",
                           "knowledgebase/outbound/collection-addresses",
-                          "knowledgebase/outbound/address-import",
                           "knowledgebase/outbound/ftp-load-dispatch-file",
                           "knowledgebase/outbound/download-an-invoice",
                           "knowledgebase/outbound/download-backups"
@@ -454,16 +444,7 @@
                     "group": "Imports",
                     "expanded": false,
                     "pages": [
-                      "knowledgebase/outbound/order-import",
-                      "knowledgebase/inbound/pre-receipt-import",
-                      "knowledgebase/inbound/crossdock-pre-receipt-import",
-                      "knowledgebase/products-and-stock/product-import",
-                      "knowledgebase/products-and-stock/bom-import",
-                      "knowledgebase/products-and-stock/hazardous-phrase-assignment",
-                      "knowledgebase/products-and-stock/sftp-stock-attributes",
-                      "knowledgebase/accounts/account-assignments",
-                      "knowledgebase/warehouse-setup/location-import",
-                      "knowledgebase/outbound/address-import",
+                      "knowledgebase/integrations/standard-import-templates",
                       "knowledgebase/integrations/edi-quality-stock-hold",
                       "knowledgebase/integrations/bespoke-imports"
                     ],
@@ -828,7 +809,6 @@
                       "knowledgebase/nl/accounts/reason-codes",
                       "knowledgebase/nl/accounts/use-reason-codes",
                       "knowledgebase/nl/accounts/short-order-lines",
-                      "knowledgebase/nl/accounts/account-assignments",
                       "knowledgebase/nl/advanced/use-templates"
                     ],
                     "public": true
@@ -845,7 +825,6 @@
                         "pages": [
                           "knowledgebase/nl/warehouse-setup/create-a-location",
                           "knowledgebase/nl/warehouse-setup/pick-and-drop-locations",
-                          "knowledgebase/nl/warehouse-setup/location-import",
                           "knowledgebase/nl/warehouse-setup/location-groups",
                           "knowledgebase/nl/warehouse-setup/location-check-digits",
                           "knowledgebase/nl/warehouse-setup/warehouse-map-locations",
@@ -906,13 +885,10 @@
                 "pages": [
                   "knowledgebase/nl/products-and-stock/add-new-products",
                   "knowledgebase/nl/advanced/serial-number-tracking",
-                  "knowledgebase/nl/products-and-stock/product-import",
                   "knowledgebase/nl/products-and-stock/use-product-groups",
                   "knowledgebase/nl/products-and-stock/multi-account-products",
                   "knowledgebase/nl/products-and-stock/product-storage-units",
                   "knowledgebase/nl/products-and-stock/create-a-bill-of-materials-bom",
-                  "knowledgebase/nl/products-and-stock/bom-import",
-                  "knowledgebase/nl/products-and-stock/hazardous-phrase-assignment",
                   "knowledgebase/nl/products-and-stock/destination-customs-overrides",
                   "knowledgebase/nl/products-and-stock/eu-product-identifiers",
                   {
@@ -923,7 +899,6 @@
                       "knowledgebase/nl/products-and-stock/stock-balance",
                       "knowledgebase/nl/products-and-stock/stock-check",
                       "knowledgebase/nl/products-and-stock/stock-batch-columns",
-                      "knowledgebase/nl/products-and-stock/sftp-stock-attributes",
                       "knowledgebase/nl/products-and-stock/transfer-stock-or-pallets",
                       "knowledgebase/nl/products-and-stock/perform-a-warehouse-transfer",
                       "knowledgebase/nl/products-and-stock/mixed-pallets",
@@ -971,8 +946,6 @@
                     "expanded": false,
                     "pages": [
                       "knowledgebase/nl/inbound/book-goods-in",
-                      "knowledgebase/nl/inbound/pre-receipt-import",
-                      "knowledgebase/nl/inbound/crossdock-pre-receipt-import",
                       "knowledgebase/nl/inbound/pre-receipt-putaway-labels",
                       "knowledgebase/nl/inbound/guided-putaway-rules",
                       "knowledgebase/nl/inbound/put-away-products-via-groups",
@@ -1005,8 +978,7 @@
                           "knowledgebase/nl/outbound/create-a-sales-order",
                           "knowledgebase/nl/outbound/create-a-sales-order-without-selecting-a-warehouse",
                           "knowledgebase/nl/outbound/amend-order-line-quantities",
-                          "knowledgebase/nl/outbound/pre-allocate-stock",
-                          "knowledgebase/nl/outbound/order-import"
+                          "knowledgebase/nl/outbound/pre-allocate-stock"
                         ],
                         "public": true
                       },
@@ -1038,7 +1010,6 @@
                           "knowledgebase/nl/outbound/dispatching-loads",
                           "knowledgebase/nl/outbound/delivery-addresses",
                           "knowledgebase/nl/outbound/collection-addresses",
-                          "knowledgebase/nl/outbound/address-import",
                           "knowledgebase/nl/outbound/ftp-load-dispatch-file",
                           "knowledgebase/nl/outbound/download-an-invoice",
                           "knowledgebase/nl/outbound/download-backups"
@@ -1145,16 +1116,7 @@
                     "group": "Imports",
                     "expanded": false,
                     "pages": [
-                      "knowledgebase/nl/outbound/order-import",
-                      "knowledgebase/nl/inbound/pre-receipt-import",
-                      "knowledgebase/nl/inbound/crossdock-pre-receipt-import",
-                      "knowledgebase/nl/products-and-stock/product-import",
-                      "knowledgebase/nl/products-and-stock/bom-import",
-                      "knowledgebase/nl/products-and-stock/hazardous-phrase-assignment",
-                      "knowledgebase/nl/products-and-stock/sftp-stock-attributes",
-                      "knowledgebase/nl/accounts/account-assignments",
-                      "knowledgebase/nl/warehouse-setup/location-import",
-                      "knowledgebase/nl/outbound/address-import",
+                      "knowledgebase/nl/integrations/standard-import-templates",
                       "knowledgebase/nl/integrations/edi-quality-stock-hold",
                       "knowledgebase/nl/integrations/bespoke-imports"
                     ],
@@ -1335,5 +1297,87 @@
       "linkedin": "https://uk.linkedin.com/company/claruswms",
       "youtube": "https://www.youtube.com/@claruswms"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/knowledgebase/outbound/order-import",
+      "destination": "/knowledgebase/integrations/standard-import-templates#orders"
+    },
+    {
+      "source": "/knowledgebase/nl/outbound/order-import",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#orders"
+    },
+    {
+      "source": "/knowledgebase/inbound/pre-receipt-import",
+      "destination": "/knowledgebase/integrations/standard-import-templates#pre-receipts"
+    },
+    {
+      "source": "/knowledgebase/nl/inbound/pre-receipt-import",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#pre-receipts"
+    },
+    {
+      "source": "/knowledgebase/inbound/crossdock-pre-receipt-import",
+      "destination": "/knowledgebase/integrations/standard-import-templates#crossdock-pre-receipts"
+    },
+    {
+      "source": "/knowledgebase/nl/inbound/crossdock-pre-receipt-import",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#crossdock-pre-receipts"
+    },
+    {
+      "source": "/knowledgebase/outbound/address-import",
+      "destination": "/knowledgebase/integrations/standard-import-templates#addresses"
+    },
+    {
+      "source": "/knowledgebase/nl/outbound/address-import",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#adressen"
+    },
+    {
+      "source": "/knowledgebase/products-and-stock/product-import",
+      "destination": "/knowledgebase/integrations/standard-import-templates#products"
+    },
+    {
+      "source": "/knowledgebase/nl/products-and-stock/product-import",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#producten"
+    },
+    {
+      "source": "/knowledgebase/products-and-stock/bom-import",
+      "destination": "/knowledgebase/integrations/standard-import-templates#bills-of-materials"
+    },
+    {
+      "source": "/knowledgebase/nl/products-and-stock/bom-import",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#bills-of-materials"
+    },
+    {
+      "source": "/knowledgebase/products-and-stock/hazardous-phrase-assignment",
+      "destination": "/knowledgebase/integrations/standard-import-templates#hazardous-phrases"
+    },
+    {
+      "source": "/knowledgebase/nl/products-and-stock/hazardous-phrase-assignment",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#hazardous-phrases"
+    },
+    {
+      "source": "/knowledgebase/products-and-stock/sftp-stock-attributes",
+      "destination": "/knowledgebase/integrations/standard-import-templates#stock-attributes"
+    },
+    {
+      "source": "/knowledgebase/nl/products-and-stock/sftp-stock-attributes",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#voorraadattributen"
+    },
+    {
+      "source": "/knowledgebase/warehouse-setup/location-import",
+      "destination": "/knowledgebase/integrations/standard-import-templates#locations"
+    },
+    {
+      "source": "/knowledgebase/nl/warehouse-setup/location-import",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#locaties"
+    },
+    {
+      "source": "/knowledgebase/accounts/account-assignments",
+      "destination": "/knowledgebase/integrations/standard-import-templates#product-accounts"
+    },
+    {
+      "source": "/knowledgebase/nl/accounts/account-assignments",
+      "destination": "/knowledgebase/nl/integrations/standard-import-templates#productaccounts"
+    }
+  ]
 }
