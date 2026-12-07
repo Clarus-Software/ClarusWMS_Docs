@@ -1,0 +1,64 @@
+---
+title: "Een inpaktaak annuleren"
+description: "Annuleer de inpaktaak van één order die niet verzonden kan worden, zodat de voorraad weer beschikbaar wordt zonder de rest van de picklijst terug te draaien. Vereist een verpakkingsstrategie."
+---
+
+Wanneer één order op een picklijst niet verzonden kan worden — het artikel raakt beschadigd tijdens het inpakken, of de klant annuleert vóór verzending — kunt u de inpaktaak van die order annuleren. De voorraad wordt weer beschikbaar en de verkooporder gaat terug naar in behandeling, terwijl alle andere orders op de picklijst gewoon doorgaan.
+
+Dit is vooral handig bij een [geconsolideerde pick](/knowledgebase/nl/outbound/consolidated-picking), waarbij veel orders één voltooide picktaak delen en het onbevestigen van de pick elke order erop zou terugdraaien.
+
+## Voordat u begint
+
+Inpaktaken bestaan alleen als de order wordt ingepakt. Controleer het volgende voordat u de optie zoekt:
+
+- **Verpakkingsstrategie** op de verkooporder moet **Per regel verpakken** of **Per eenheid verpakken** zijn. Bij **Uitgeschakeld** worden geen inpaktaken aangemaakt, heeft de picklijst geen tabblad **Verpakken** en is deze optie niet beschikbaar — gebruik dan [Een picklijst annuleren of wijzigen](/knowledgebase/nl/outbound/cancel-or-amend-a-pick-list). De strategie komt van het account; zie [Verzend- en zendingstrategieën](/knowledgebase/nl/accounts/dispatch-strategies).
+- **Picktaken** moeten voltooid zijn, zodat de inpaktaken zijn aangemaakt.
+- **De inpaktaak** mag nog niet voltooid zijn.
+- **Uw rol** moet de bevoegdheid **Inpaktaken annuleren** bevatten. Zonder deze bevoegdheid is de knop **Annuleren** op het tabblad **Verpakken** uitgeschakeld.
+
+<Warning>Het annuleren van een inpaktaak is definitief. De taak wordt getoond als **Geannuleerd** en kan niet worden hersteld. Verwerk de picks opnieuw vanuit de verkooporder om een nieuwe picklijst te maken en de order alsnog te vervullen.</Warning>
+
+## De inpaktaak annuleren
+
+<Steps>
+  <Step title="Open de picklijst">
+    Klik in het linkermenu op **Goederenafgifte** en vervolgens op **Picklijsten**, en open de picklijst met de order. Inpaktaken annuleert u vanuit de picklijst, niet vanaf de [verpakkingsbalie](/knowledgebase/nl/outbound/packing-desk).
+  </Step>
+  <Step title="Zoek de inpaktaak">
+    Ga naar het tabblad **Verpakken** en zoek de regel van de order die u wilt terugnemen.
+  </Step>
+  <Step title="Annuleer de inpaktaak">
+    Klik op **Annuleren** op die regel. Een bevestigingsvenster legt uit dat de actie niet ongedaan kan worden gemaakt, dat de voorraad weer beschikbaar wordt en dat de verkooporder wordt teruggezet naar in behandeling. Klik op **Inpaktaak annuleren** om te bevestigen.
+  </Step>
+  <Step title="Handel de voorraad af">
+    De voorraad blijft waar hij is, vaak in het goederenafgiftegebied. Verplaats hem terug naar de opslag met een transfer, of registreer een voorraadaanpassing als hij beschadigd is — een eventuele redencode legt u vast bij de aanpassing, niet bij het annuleren van de inpaktaak.
+  </Step>
+</Steps>
+
+## Wat er gebeurt als u annuleert
+
+- De voorraad van de eenheid wordt weer **Beschikbaar**, op de huidige opslageenheid en locatie. Hij wordt niet automatisch verplaatst.
+- De verkooporder gaat terug naar **In behandeling**. Een order met andere regels die nog op de picklijst staan, gaat naar **Deel**.
+- Er worden een unpick- en een unallocate-transactie voor de voorraad geregistreerd, net als bij het annuleren van een picktaak.
+- De voltooide picktaak, de pickkosten en alle andere orders op de picklijst blijven ongewijzigd.
+- Als alle resterende inpak- en verzendtaken op de picklijst voltooid zijn, wordt de picklijst gemarkeerd als **Voltooid**.
+
+<Warning>Als de geannuleerde eenheid op een verzendcontainer staat, verplaats hem dan van de container voordat u die verzendt. Een verzendcontainer met nog beschikbare voorraad kan niet worden verzonden.</Warning>
+
+## Wanneer u niet kunt annuleren
+
+Annuleren wordt geblokkeerd als:
+
+- een deel van de order al is ingepakt,
+- de voorraad al aan een zending is toegewezen, of
+- er al andere voorraad in dezelfde opslageenheid is ingepakt.
+
+Pak eerst uit en annuleer daarna de inpaktaak.
+
+Dezelfde actie werkt ook op een gewone, niet-geconsolideerde picklijst, maar daar is het meestal eenvoudiger om [de picklijst te annuleren of te wijzigen](/knowledgebase/nl/outbound/cancel-or-amend-a-pick-list).
+
+<AccordionGroup>
+  <Accordion title="Waarom kan ik een picktaak niet meer onbevestigen nadat ik een inpaktaak heb geannuleerd?">
+    Zodra een inpaktaak die uit een picktaak is gegenereerd geannuleerd is, kan die picktaak niet meer worden onbevestigd. Annuleren is definitief; verwerk de order opnieuw vanuit de verkooporder om deze alsnog te vervullen.
+  </Accordion>
+</AccordionGroup>

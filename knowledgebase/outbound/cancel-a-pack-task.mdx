@@ -1,0 +1,64 @@
+---
+title: "Cancel a Pack Task"
+description: "Cancel the pack task for one order that cannot be shipped, returning its stock to available without reversing the rest of the pick list. Needs a pack strategy."
+---
+
+When one order on a pick list cannot be shipped — the item is damaged during packing, or the customer cancels before dispatch — you can cancel that order's pack task. Its stock returns to available and the sales order goes back to pending, while every other order on the pick list carries on as normal.
+
+This is most useful on a [consolidated pick](/knowledgebase/outbound/consolidated-picking), where many orders share one completed pick task and unconfirming the pick would reverse every order on it.
+
+## Before you start
+
+Pack tasks only exist when the order is packed. Check these before looking for the option:
+
+- **Pack Strategy** on the sales order must be **Pack by Line** or **Pack by Unit**. When it is **Disabled**, no pack tasks are created, the pick list has no **Pack** tab, and this option is not available — use [Cancel or amend a pick list](/knowledgebase/outbound/cancel-or-amend-a-pick-list) instead. The strategy comes from the account; see [Dispatch and shipment strategies](/knowledgebase/accounts/dispatch-strategies#set-the-strategies-on-a-sales-order).
+- **Pick tasks** must be complete, so that the pack tasks have been generated.
+- **The pack task** must not be completed yet.
+- **Your role** must include the **Cancel Pack Tasks** ability. Without it, the **Cancel** button on the **Pack** tab is disabled.
+
+<Warning>Cancelling a pack task is permanent. The task is shown as **Cancelled** and cannot be reinstated. To fulfil the order again, reprocess picks from the sales order to create a new pick list.</Warning>
+
+## Cancel the pack task
+
+<Steps>
+  <Step title="Open the pick list">
+    On the left-hand menu, click **Goods Out** then **Picking Lists**, and open the pick list that holds the order. Pack tasks are cancelled from the pick list, not from the [packing desk](/knowledgebase/outbound/packing-desk).
+  </Step>
+  <Step title="Find the pack task">
+    Go to the **Pack** tab and find the row for the order you want to take back.
+  </Step>
+  <Step title="Cancel it">
+    Click **Cancel** on that row. A confirmation dialog explains that the action cannot be undone, that the stock returns to available and that the sales order is reset to pending. Click **Cancel pack task** to confirm.
+  </Step>
+  <Step title="Deal with the stock">
+    The stock stays where it is, often in the goods out area. Move it back into storage with a transfer, or record a stock adjustment if it is damaged — any reason code is captured on the adjustment, not when you cancel the pack task.
+  </Step>
+</Steps>
+
+## What happens when you cancel
+
+- The unit's stock returns to **Available**, on its current storage unit and location. It is not moved automatically.
+- The sales order goes back to **Pending**. An order with other lines still on the pick list goes to **Part**.
+- An unpick and an unallocate transaction are recorded for the stock, as when you cancel a pick task.
+- The completed pick task, its picking charges and every other order on the pick list stay exactly as they were.
+- If every remaining pack and dispatch task on the pick list is complete, the pick list is marked **Complete**.
+
+<Warning>If the cancelled unit is on a dispatch container, transfer it off before dispatching the container. A dispatch container that still holds available stock cannot be dispatched.</Warning>
+
+## When you can't cancel
+
+Cancelling is blocked when:
+
+- part of the order has already been packed,
+- the stock is already assigned to a shipment, or
+- other stock has already been packed into the same storage unit.
+
+Unpack first, then cancel the pack task.
+
+The same action works on a regular, non-consolidated pick list, but there it is usually simpler to [cancel or amend the pick list](/knowledgebase/outbound/cancel-or-amend-a-pick-list).
+
+<AccordionGroup>
+  <Accordion title="Why can't I unconfirm a pick task after cancelling a pack task?">
+    Once a pack task generated from a pick task has been cancelled, that pick task can no longer be unconfirmed. Cancelling is permanent, so reprocess the order from the sales order to fulfil it again.
+  </Accordion>
+</AccordionGroup>
