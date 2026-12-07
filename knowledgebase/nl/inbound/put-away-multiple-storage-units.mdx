@@ -1,0 +1,184 @@
+---
+title: "Meerdere opslageenheden in één rit inslaan"
+description: "Scan meerdere opslageenheden in een inslaggroep op de HHD en sla de hele groep in op één locatie, of elke eenheid op een eigen locatie. Inclusief de groepslimiet per magazijn, locatiecontroles en het opnieuw toewijzen of annuleren van groepen."
+sidebarTitle: "Meerdere opslageenheden inslaan"
+---
+
+Met multi-scan inslag kan een medewerker de HHD laten weten "ik heb deze allemaal bij me" voordat hij gaat rijden. De medewerker scant elke opslageenheid die hij meeneemt in een **inslaggroep**, controleert de lijst en slaat de groep daarna op een van twee manieren in:
+
+| Optie | Gebruik deze wanneer | Wat er gebeurt |
+|---|---|---|
+| **Op één locatie** | Meerdere gelabelde opslageenheden staan op één fysieke pallet en gaan naar dezelfde plek, zoals een herpalletiseerde lading of meubels met een label per doos. | Scan de bestemming één keer en elke opslageenheid in de groep wordt daar in één bevestiging ingeslagen. Tien eenheden kosten 11 scans in plaats van 20. |
+| **Op meerdere locaties** | Een truck vervoert meerdere pallets die elk naar een eigen locatie gaan. | Werk de groep afzetting voor afzetting af. Elke opslageenheid wordt ingeslagen zodra u de locatie bevestigt, zodat de voorraadgegevens altijd overeenkomen met de vloer. |
+
+Tijdens het opbouwen van de groep verplaatst er niets. De voorraad blijft op de goederenontvangstlocatie totdat een inslaglocatie is bevestigd, precies zoals bij een gewone inslag per scan.
+
+<Info>
+De inslaggroep-processen zijn HHD-processen die aan uw HHD-implementatie kunnen worden toegevoegd. Locaties die ze niet toevoegen, merken niets van een wijziging in hun bestaande inslagprocessen.
+</Info>
+
+## De groepslimiet voor een magazijn instellen
+
+Per magazijn kunt u vastleggen hoeveel opslageenheden een medewerker maximaal in één groep kan zetten, zodat een groep past bij wat het materieel kan dragen (bijvoorbeeld één of twee voor een standaard heftruck, meer voor een multi-palletwagen).
+
+<Steps>
+  <Step title="Open het magazijn">
+    Ga naar **Magazijnen** en open het magazijn dat u wilt instellen.
+  </Step>
+  <Step title="Voer de limiet in">
+    Voer in het paneel **Wegzetten**, onder **Multi-scan**, een geheel getal in bij **Maximum aantal opslageenheden in een groep**.
+  </Step>
+  <Step title="Opslaan">
+    Klik op **Opslaan**. De limiet geldt voor elke groep die in dat magazijn wordt gestart.
+  </Step>
+</Steps>
+
+Laat het veld leeg voor geen maximum; leeg is de standaard. Zodra een groep de limiet bereikt, worden verdere scans geweigerd met *"De inslaggroep heeft de opslageenhedenlimiet van het magazijn bereikt."* De HHD toont het lopende aantal ten opzichte van de limiet, bijvoorbeeld **4 storage units in the group (limit 6)**.
+
+## Een inslaggroep opbouwen op de HHD
+
+Ga op de HHD naar **Inslaan** › **Meerdere inslaan**. Kies **Op één locatie** of **Op meerdere locaties** en kies daarna welke opslageenheden de groep mag bevatten:
+
+- **Elke opslageenheid** — elke opslageenheid met een open inslagtaak.
+- **Per goederenontvangst** — scan of voer eerst een referentie van een goederenontvangst in. Alleen opslageenheden van die ontvangst kunnen aan de groep worden toegevoegd.
+- **Per account** — kies eerst een account. Alleen opslageenheden van dat account kunnen aan de groep worden toegevoegd.
+
+<Steps>
+  <Step title="Opslageenheden scannen">
+    Het scherm **Meerdere inslaan** toont hoeveel opslageenheden er in de groep zitten, de ontvangst of het account waartoe de groep beperkt is, en een voorgestelde **Volgende opslageenheid** om op te halen. Scan de voorgestelde opslageenheid of een andere voor de groep en druk op **Toevoegen >**. Elke geaccepteerde opslageenheid verschijnt in de lijst eronder met product, hoeveelheid en de voorgestelde locatie bij **Inslaan naar**.
+  </Step>
+  <Step title="Klaar met scannen">
+    Staat alles wat u meeneemt in de lijst, druk dan op **Klaar met scannen >**.
+  </Step>
+  <Step title="De groep controleren">
+    Het scherm **Groep controleren** toont elke opslageenheid in de groep. Hier kunt u:
+    - op **Verwijderen** drukken naast een opslageenheid die per ongeluk is gescand
+    - op **< Meer scannen** drukken om een vergeten opslageenheid toe te voegen
+    - op **Groep annuleren** drukken om de groep op te geven (zie [Een groep annuleren](#een-groep-annuleren))
+    - op **Groep bevestigen >** drukken om verder te gaan met inslaan
+  </Step>
+</Steps>
+
+### Controles bij elke scan
+
+Elke scan wordt gecontroleerd voordat de opslageenheid aan de groep wordt toegevoegd. Mislukt een controle, dan toont de HHD de melding hieronder en wordt de scan genegeerd.
+
+| Situatie | Melding |
+|---|---|
+| De opslageenheid heeft geen open inslagtaak | De opslageenheid heeft geen open inslagtaak. |
+| De opslageenheid hoort niet bij de ontvangst of het account waarvoor de groep is gestart | De opslageenheid komt niet overeen met het account of de ontvangst die voor deze inslaggroep is gekozen. |
+| De opslageenheid zit in een andere productlocatiegroep dan de eenheden die al in de groep zitten (bijvoorbeeld diepvries met ambient) | De opslageenheid zit in een andere productlocatiegroep dan de opslageenheden die al in deze inslaggroep zitten. |
+| De opslageenheid zit al in deze groep | Opslageenheid is al aan een opdracht toegevoegd. |
+| De opslageenheid zit in de groep van een andere medewerker | De opslageenheid zit al in de inslaggroep van een andere HHD-gebruiker. |
+| De groep heeft de limiet van het magazijn bereikt | De inslaggroep heeft de opslageenhedenlimiet van het magazijn bereikt. |
+
+<Note>
+Een opslageenheid met inslagtaken voor meer dan één product wordt als één opslageenheid aan de groep toegevoegd. Als u deze verwijdert, worden al haar taken uit de groep gehaald.
+</Note>
+
+## De groep op één locatie inslaan
+
+Na **Groep bevestigen >** bij een groep **Op één locatie**:
+
+<Steps>
+  <Step title="Scan de locatie">
+    De HHD toont de groep met de voorgestelde locatie van elke opslageenheid. Kies een voorstel, of scan een andere locatie als u een betere ziet, en druk op **Volgende >**.
+  </Step>
+  <Step title="Reageer op eventuele waarschuwingen">
+    De locatie wordt gecontroleerd voor de hele groep samen (zie [Locatiecontroles](#locatiecontroles)). Zijn er waarschuwingen, lees ze dan en druk op **Toch inslaan >** om door te gaan, of op **< Terug** om een andere locatie te scannen.
+  </Step>
+  <Step title="Klaar">
+    Elke opslageenheid in de groep wordt op die locatie vastgelegd en elke inslagtaak in de groep wordt in één handeling voltooid. Het scherm **Groep ingeslagen** bevestigt dit. Druk op **Nog een groep starten >** of **Afronden**.
+  </Step>
+</Steps>
+
+## De groep op meerdere locaties inslaan
+
+Na **Groep bevestigen >** bij een groep **Op meerdere locaties**:
+
+<Steps>
+  <Step title="Kies de volgende opslageenheid">
+    De HHD toont **Voortgang groep** (hoeveel er nog in te slaan zijn) en een lijst van alle resterende opslageenheden met hun voorgestelde locatie, gesorteerd op locatie. Kies de eenheid die het beste in uw route past en druk op **Deze eenheid inslaan >**. U hoeft geen vaste volgorde te volgen en u kunt een opslageenheid overslaan en er later op terugkomen.
+  </Step>
+  <Step title="Scan de locatie">
+    De HHD toont de opslageenheid, het product, de hoeveelheid, waar de eenheid vandaan komt en de voorgestelde locatie. Scan de locatie waar u de eenheid inslaat en druk op **Volgende >**.
+  </Step>
+  <Step title="Reageer op eventuele waarschuwingen">
+    Een locatie die overeenkomt met het voorstel wordt direct geaccepteerd. Elke andere locatie wordt gecontroleerd (zie [Locatiecontroles](#locatiecontroles)); druk op **Toch inslaan >** of **< Terug**.
+  </Step>
+  <Step title="Herhaal totdat de groep klaar is">
+    Die opslageenheid wordt afzonderlijk ingeslagen en de taak wordt voltooid. Druk op **Volgende opslageenheid >** om door te gaan, of op **Later afronden** om te stoppen en later terug te komen. Is elke opslageenheid ingeslagen, dan bevestigt het scherm **Groep ingeslagen** dat de groep klaar is.
+  </Step>
+</Steps>
+
+Vanuit de lijst met opslageenheden kunt u ook op **Meer eenheden scannen >** drukken om meer opslageenheden aan de groep toe te voegen.
+
+## Locatiecontroles
+
+Is de gescande locatie niet de voorgestelde locatie voor een opslageenheid, dan wordt deze gecontroleerd volgens dezelfde locatieregels als bij een gewone inslag. Bij **Op één locatie** gelden de controles voor alle opslageenheden in de groep samen.
+
+**Geblokkeerd** — de HHD toont *"Deze locatie kan niet worden gebruikt om deze opslageenheden in te slaan."* en u moet een andere locatie scannen wanneer de locatie:
+- inactief is, of geen inslag toestaat
+- in een ander magazijn ligt
+- het type opslageenheid niet accepteert
+- niet in een locatiegroep ligt die is toegestaan voor het product of het account
+- een pick and drop-locatie is (zie [Pick and Drop Locations](/knowledgebase/nl/warehouse-setup/pick-and-drop-locations))
+
+**Waarschuwingen** — u kunt kiezen voor **Toch inslaan >** of **< Terug** wanneer:
+- de groep de gewichtslimiet van de locatie zou overschrijden: *"Als de groep hier wordt ingeslagen, wordt de gewichtslimiet van de locatie van 500 kg met 40 kg overschreden."*
+- de groep de hoogtelimiet van de locatie zou overschrijden: *"…wordt de hoogtelimiet van de locatie van 2,2 m met 0,3 m overschreden."* Hoogtes gaan ervan uit dat de opslageenheden op elkaar zijn gestapeld, en de limiet houdt rekening met de veiligheidsmarge van de locatie.
+- de locatie al andere voorraad bevat: *"De locatie bevat al 3 voorraad: …"* gevolgd door de producten en opslageenheden die er al staan. De eigen opslageenheden van de groep tellen niet mee.
+
+Waarschuwingen blokkeren nooit. Elke waarschuwing die gold toen een groep werd ingeslagen, wordt vastgelegd in het gebeurtenissenlogboek, ongeacht of de medewerker toch is doorgegaan.
+
+## Een groep verlaten en hervatten
+
+Elke medewerker kan per magazijn één inslaggroep in behandeling hebben. De groep blijft bewaard als het werk wordt onderbroken door verlies van signaal, een lege accu, een pauze of het einde van een dienst.
+
+- Opslageenheden die al zijn ingeslagen, blijven ingeslagen. De rest blijft op de goederenontvangstlocatie en de taken blijven in de groep.
+- Om verder te gaan waar u gebleven was, gaat u naar **Meerdere inslaan** › **Huidige groep voortzetten**. De HHD toont uw groep en u kunt kiezen voor **Inslaan op één locatie >** of **Inslaan op meerdere locaties >**, of de groep annuleren.
+- Start u een nieuwe groep terwijl er al een in behandeling is, dan meldt de HHD dat en biedt **Huidige groep voortzetten >** aan.
+
+## Een groep annuleren
+
+Druk op de HHD op **Groep annuleren** vanuit het controlescherm of vanuit **Huidige groep voortzetten**. De HHD waarschuwt hoeveel opslageenheden worden vrijgegeven; druk op **Groep annuleren >** om te bevestigen of op **< Groep behouden** om terug te gaan.
+
+Annuleren geeft elke opslageenheid vrij die nog niet is ingeslagen, zodat de inslagtaak weer voor iedereen beschikbaar is. Opslageenheden uit de groep die al zijn ingeslagen, blijven waar ze zijn neergezet.
+
+## Groepen beheren vanuit het scherm Opdrachten
+
+Elke inslaggroep is een opdracht van het type **Multi-scan inslag** en is zichtbaar in het scherm **Opdrachten** (Jobs), met de medewerker aan wie de groep toebehoort en de status. Zolang een groep in behandeling is, horen de opslageenheden bij die medewerker: iemand anders die er een scant, wordt geblokkeerd.
+
+Kan een medewerker een groep niet afmaken, dan kan een supervisor of beheerder met rechten om opdrachten te beheren de groep vrijgeven:
+
+<Steps>
+  <Step title="Selecteer de opdracht">
+    Ga naar **Opdrachten** (Jobs) en vink de opdracht **Multi-scan inslag** aan.
+  </Step>
+  <Step title="Kies een actie">
+    Open **Opdracht besturing** en kies:
+    - **Opdracht opnieuw toewijzen** — kies de medewerker bij **Selecteer HHD-gebruiker** en klik op **Bevestigen**. Die medewerker neemt de groep over via **Huidige groep voortzetten**. Een medewerker die al een groep in behandeling heeft in dat magazijn, kan er geen tweede bij krijgen.
+    - **Opdracht annuleren** — bevestig om de groep te annuleren. Dit heeft hetzelfde effect als annuleren op de HHD.
+  </Step>
+</Steps>
+
+### Inslagtaken in een groep
+
+Inslagtaken in een groep hebben de status **Geclaimd** in het scherm **Opdrachten** (Tasks). Ze kunnen niet vanuit de frontend worden voltooid, gewijzigd of opnieuw toegewezen zolang de groep ze vasthoudt; de foutmelding is *"Deze opslagtaak maakt deel uit van een multi-scan inslaggroep en kan alleen vanuit die groep worden gewijzigd"*. Wijs de groep in plaats daarvan opnieuw toe of annuleer deze vanuit het scherm **Opdrachten** (Jobs).
+
+Een inslag die door een groep is voltooid, kan pas ongedaan worden gemaakt als de hele groep is afgerond of geannuleerd.
+
+<AccordionGroup>
+  <Accordion title="Kan een groep opslageenheden van verschillende accounts bevatten?">
+    Ja, als de groep is gestart met **Elke opslageenheid**. Start de groep **Per account** of **Per goederenontvangst** om deze tot één account of ontvangst te beperken.
+  </Accordion>
+  <Accordion title="Kan ik een opslageenheid toevoegen nadat ik de groep heb bevestigd?">
+    Bij **Op meerdere locaties** wel: druk op **Meer eenheden scannen >** vanuit de lijst met opslageenheden. Bij **Op één locatie** gaat u terug naar het controlescherm en drukt u op **< Meer scannen** voordat u de locatie scant.
+  </Accordion>
+  <Accordion title="Verplaatst de voorraad terwijl de groep wordt opgebouwd?">
+    Nee. Opslageenheden blijven op de goederenontvangstlocatie, met ongewijzigde voorraadstatus, totdat er een inslaglocatie voor is bevestigd.
+  </Accordion>
+  <Accordion title="Werkt multi-scan ook voor transfers, picken of aanvullen?">
+    Nee. Multi-scan inslag geldt voor inslagtaken van goederenontvangsten.
+  </Accordion>
+</AccordionGroup>
