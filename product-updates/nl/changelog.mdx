@@ -5,7 +5,20 @@ rss: true
 public: true
 ---
 
-<Update label="Eind november 2026" description="20–27 november 2026" rss={{ title: "November 2026: Auto Pre-Allocate, nieuwe orders automatisch pre-alloceren, één inpaktaak annuleren", description: "Pre-alloceer een hele order in één klik volgens uw pickregels, pre-alloceer nieuwe orders zodra ze worden aangemaakt, en annuleer de inpaktaak van één order zonder de rest van de pick terug te draaien." }}>
+<Update label="November 2026" description="30 oktober–27 november 2026" rss={{ title: "November 2026: voorraad pre-alloceren, importlogs, één inpaktaak annuleren, douanegegevens per bestemming, EU-productidentificaties", description: "Reserveer voorraad voor een verkooporder vóór het picken, handmatig, in één klik of automatisch bij het aanmaken; bekijk, verwerk opnieuw en upload importbestanden; annuleer de inpaktaak van één order; en stuur landspecifieke douanegegevens en EU-productidentificaties naar vervoerders." }}>
+
+  ## Voorraad pre-alloceren aan verkooporders
+
+  U kunt nu specifieke beschikbare voorraad reserveren voor een verkooporderregel voordat de order wordt gepickt. Pre-gealloceerde voorraad kan door geen andere order worden gealloceerd of gepickt. Wanneer u picks verwerkt, pickt Clarus precies de voorraad die u hebt gekozen.
+
+  - Klik op **Pre-Allocate** bij een orderregel en voer hoeveelheden in voor een of meer voorraadrecords. U kunt ook een deel van een record nemen.
+  - Orders tonen **Pre-Allocated** of **Part Pre-Allocated**, en voorraadsaldi tonen pre-gealloceerde voorraad apart van gealloceerde voorraad.
+  - Verlaag of geef pre-allocaties vrij in de sectie **Pre-Allocated Stock** van de verkooporder. Bij annulering van de order worden ze automatisch vrijgegeven.
+  - Toegang regelt u met de nieuwe bevoegdheid **Pre-Allocations** op gebruikersrollen.
+
+  <Note>Pre-allocatie wordt geleidelijk uitgerold. Ziet u de knop **Pre-Allocate** niet, neem dan contact op met Clarus support.</Note>
+
+  <Info>Zie [Voorraad pre-alloceren aan een verkooporder](/knowledgebase/nl/outbound/pre-allocate-stock).</Info>
 
   ## Een hele order automatisch pre-alloceren
 
@@ -24,23 +37,6 @@ public: true
 
   <Info>Zie [Nieuwe orders automatisch pre-alloceren](/knowledgebase/nl/outbound/pre-allocate-stock#nieuwe-orders-automatisch-pre-alloceren).</Info>
 
-  ## Eén inpaktaak annuleren
-
-  U kunt nu de inpaktaak van één order op een picklijst annuleren zonder de rest van de pick te raken. Dit is handig bij geconsolideerde picks wanneer één order niet verzonden kan worden, bijvoorbeeld omdat een artikel tijdens het inpakken is beschadigd.
-
-  - De voorraad wordt weer beschikbaar op de huidige opslageenheid en locatie.
-  - De verkooporder wordt teruggezet, zodat u de picks opnieuw kunt verwerken of de order kunt annuleren.
-  - Alle andere orders op de picklijst blijven ongewijzigd.
-  - Toegang regelt u met de bevoegdheid **Cancel Pack Tasks**. De roltypen Admin en Standard hebben deze standaard.
-
-  <Info>Zie [Een inpaktaak annuleren](/knowledgebase/nl/outbound/cancel-a-pack-task).</Info>
-
-  ## Verbeteringen
-
-  - **Geplande Process Picks-automatiseringen** verwerken nu ook orders met de status **Pre-Allocated** en **Part Pre-Allocated**, samen met orders die **Pending** zijn. Orders die bij het aanmaken zijn pre-gealloceerd, worden dus nog steeds volgens uw gebruikelijke schema verwerkt. Zie [Picks verwerken op een pre-gealloceerde order](/knowledgebase/nl/outbound/pre-allocate-stock#picks-verwerken-op-een-pre-gealloceerde-order).
-</Update>
-  <Update label="Medio november 2026" description="6–13 november 2026" rss={{ title: "November 2026: importlogs, mislukte imports opnieuw verwerken, importbestanden uploaden", description: "Bekijk elk bestand dat voor import naar Clarus is gestuurd, lees waarom een import is mislukt, verwerk het opnieuw zonder het opnieuw te versturen en upload bestanden in de web app." }}>
-
   ## Importlogs: importbestanden controleren, opnieuw verwerken en uploaden
 
   De nieuwe pagina **Importbestanden**, onder **Importen** > **Importbestanden**, toont elk bestand dat Clarus voor import ontvangt, of het nu via SFTP of AS2 is verstuurd of in de web app is geüpload.
@@ -55,22 +51,16 @@ public: true
 
   <Info>Zie [Importlogs](/knowledgebase/nl/troubleshooting/import-logs) en [SFTP-overzicht](/knowledgebase/nl/integrations/use-sftp-for-imports).</Info>
 
-</Update>
+  ## Eén inpaktaak annuleren
 
-<Update label="Begin november 2026" description="30 oktober–6 november 2026" rss={{ title: "November 2026: voorraad pre-alloceren, douanegegevens per bestemming, EU-productidentificaties", description: "Reserveer specifieke voorraad voor een verkooporder vóór het picken, stuur landspecifieke douanegegevens naar vervoerders en stuur artikelnummers van de fabrikant en barcodes mee bij EU-zendingen." }}>
+  U kunt nu de inpaktaak van één order op een picklijst annuleren zonder de rest van de pick te raken. Dit is handig bij geconsolideerde picks wanneer één order niet verzonden kan worden, bijvoorbeeld omdat een artikel tijdens het inpakken is beschadigd.
 
-  ## Voorraad pre-alloceren aan verkooporders
+  - De voorraad wordt weer beschikbaar op de huidige opslageenheid en locatie.
+  - De verkooporder wordt teruggezet, zodat u de picks opnieuw kunt verwerken of de order kunt annuleren.
+  - Alle andere orders op de picklijst blijven ongewijzigd.
+  - Toegang regelt u met de bevoegdheid **Cancel Pack Tasks**. De roltypen Admin en Standard hebben deze standaard.
 
-  U kunt nu specifieke beschikbare voorraad reserveren voor een verkooporderregel voordat de order wordt gepickt. Pre-gealloceerde voorraad kan door geen andere order worden gealloceerd of gepickt. Wanneer u picks verwerkt, pickt Clarus precies de voorraad die u hebt gekozen.
-
-  - Klik op **Pre-Allocate** bij een orderregel en voer hoeveelheden in voor een of meer voorraadrecords. U kunt ook een deel van een record nemen.
-  - Orders tonen **Pre-Allocated** of **Part Pre-Allocated**, en voorraadsaldi tonen pre-gealloceerde voorraad apart van gealloceerde voorraad.
-  - Verlaag of geef pre-allocaties vrij in de sectie **Pre-Allocated Stock** van de verkooporder. Bij annulering van de order worden ze automatisch vrijgegeven.
-  - Toegang regelt u met de nieuwe bevoegdheid **Pre-Allocations** op gebruikersrollen.
-
-  <Note>Pre-allocatie wordt geleidelijk uitgerold. Ziet u de knop **Pre-Allocate** niet, neem dan contact op met Clarus support.</Note>
-
-  <Info>Zie [Voorraad pre-alloceren aan een verkooporder](/knowledgebase/nl/outbound/pre-allocate-stock).</Info>
+  <Info>Zie [Een inpaktaak annuleren](/knowledgebase/nl/outbound/cancel-a-pack-task).</Info>
 
   ## Douanegegevens per bestemming
 
@@ -90,6 +80,10 @@ public: true
   - U kunt het veld in bulk vullen met de kolom **Manufacturer SKU** in de productimport.
 
   <Info>Zie [EU-productidentificaties](/knowledgebase/nl/products-and-stock/eu-product-identifiers) en [Productimport](/knowledgebase/nl/products-and-stock/product-import).</Info>
+
+  ## Verbeteringen
+
+  - **Geplande Process Picks-automatiseringen** verwerken nu ook orders met de status **Pre-Allocated** en **Part Pre-Allocated**, samen met orders die **Pending** zijn. Orders die bij het aanmaken zijn pre-gealloceerd, worden dus nog steeds volgens uw gebruikelijke schema verwerkt. Zie [Picks verwerken op een pre-gealloceerde order](/knowledgebase/nl/outbound/pre-allocate-stock#picks-verwerken-op-een-pre-gealloceerde-order).
 
 </Update>
 

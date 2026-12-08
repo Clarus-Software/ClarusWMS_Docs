@@ -5,7 +5,20 @@ rss: true
 public: true
 ---
 
-<Update label="Late November 2026" description="20–27 November 2026" rss={{ title: "November 2026: Auto Pre-Allocate, pre-allocate new orders automatically, cancel a single pack task", description: "Pre-allocate a whole order in one click using your pick rules, pre-allocate new orders as they're created, and cancel one order's pack task without reversing the rest of a pick." }}>
+<Update label="November 2026" description="30 October–27 November 2026" rss={{ title: "November 2026: pre-allocate stock, import logs, cancel a single pack task, destination customs overrides, EU product identifiers", description: "Reserve stock for a sales order before picking, by hand, in one click or automatically on creation; see, retry and upload import files; cancel one order's pack task; and send country-specific customs details and EU product identifiers to carriers." }}>
+
+  ## Pre-allocate stock to sales orders
+
+  You can now reserve specific available stock for a sales order line before the order goes to pick. Pre-allocated stock can't be allocated or picked by any other order. When you process picks, Clarus picks from exactly the stock you chose.
+
+  - Click **Pre-Allocate** on an order line and enter quantities against one or more stock records. You can take part of a record.
+  - Orders show **Pre-Allocated** or **Part Pre-Allocated**, and stock balances show pre-allocated stock separately from allocated stock.
+  - Reduce or release pre-allocations from the **Pre-Allocated Stock** section of the sales order. Cancelling the order releases them automatically.
+  - Access is controlled by the new **Pre-Allocations** ability on user roles.
+
+  <Note>Pre-allocation is rolling out gradually. If you can't see the **Pre-Allocate** button, contact Clarus support.</Note>
+
+  <Info>See [Pre-allocate stock to a sales order](/knowledgebase/outbound/pre-allocate-stock).</Info>
 
   ## Auto Pre-Allocate a whole order
 
@@ -24,25 +37,6 @@ public: true
 
   <Info>See [Pre-allocate new orders automatically](/knowledgebase/outbound/pre-allocate-stock#pre-allocate-new-orders-automatically).</Info>
 
-  ## Cancel a single pack task
-
-  You can now cancel the pack task for one order on a pick list without affecting the rest of the pick. This is useful on consolidated picks when one order can't ship, for example because an item was damaged during packing.
-
-  - The stock returns to available on its current storage unit and location.
-  - The sales order resets so you can reprocess picks or cancel it.
-  - Every other order on the pick list is unchanged.
-  - Access is controlled by the **Cancel Pack Tasks** ability, included in the Admin and Standard role types by default.
-
-  <Info>See [Cancel a pack task](/knowledgebase/outbound/cancel-a-pack-task).</Info>
-
-  ## Updates
-
-  - **Scheduled Process Picks automations** now include **Pre-Allocated** and **Part Pre-Allocated** orders alongside **Pending** orders. Orders pre-allocated on creation are still processed on your usual schedule. See [Processing picks on a pre-allocated order](/knowledgebase/outbound/pre-allocate-stock#processing-picks-on-a-pre-allocated-order).
-
-  </Update>
-  
-  <Update label="Mid-November 2026" description="6–13 November 2026" rss={{ title: "November 2026: import logs, retry failed imports, upload import files", description: "See every file sent to Clarus for import, read why an import failed, retry it without resending, and upload files in the web app." }}>
-
   ## Import logs: check, retry and upload import files
 
   The new **Import Files** page, under **Imports** > **Import Files**, lists every file Clarus receives for import, whether it arrived over SFTP or AS2 or was uploaded in the web app.
@@ -57,22 +51,16 @@ public: true
 
   <Info>See [Import Logs](/knowledgebase/troubleshooting/import-logs) and [SFTP Overview](/knowledgebase/integrations/use-sftp-for-imports).</Info>
 
-</Update>
+  ## Cancel a single pack task
 
-<Update label="Early November 2026" description="30 October–6 November 2026" rss={{ title: "November 2026: pre-allocate stock, destination customs overrides, EU product identifiers", description: "Reserve specific stock for a sales order before picking, send country-specific customs details to carriers, and send manufacturer SKUs and barcodes on EU shipments." }}>
+  You can now cancel the pack task for one order on a pick list without affecting the rest of the pick. This is useful on consolidated picks when one order can't ship, for example because an item was damaged during packing.
 
-  ## Pre-allocate stock to sales orders
+  - The stock returns to available on its current storage unit and location.
+  - The sales order resets so you can reprocess picks or cancel it.
+  - Every other order on the pick list is unchanged.
+  - Access is controlled by the **Cancel Pack Tasks** ability, included in the Admin and Standard role types by default.
 
-  You can now reserve specific available stock for a sales order line before the order goes to pick. Pre-allocated stock can't be allocated or picked by any other order. When you process picks, Clarus picks from exactly the stock you chose.
-
-  - Click **Pre-Allocate** on an order line and enter quantities against one or more stock records. You can take part of a record.
-  - Orders show **Pre-Allocated** or **Part Pre-Allocated**, and stock balances show pre-allocated stock separately from allocated stock.
-  - Reduce or release pre-allocations from the **Pre-Allocated Stock** section of the sales order. Cancelling the order releases them automatically.
-  - Access is controlled by the new **Pre-Allocations** ability on user roles.
-
-  <Note>Pre-allocation is rolling out gradually. If you can't see the **Pre-Allocate** button, contact Clarus support.</Note>
-
-  <Info>See [Pre-allocate stock to a sales order](/knowledgebase/outbound/pre-allocate-stock).</Info>
+  <Info>See [Cancel a pack task](/knowledgebase/outbound/cancel-a-pack-task).</Info>
 
   ## Destination customs overrides
 
@@ -92,6 +80,10 @@ public: true
   - You can fill the field in bulk with the **Manufacturer SKU** column in the product import.
 
   <Info>See [EU product identifiers](/knowledgebase/products-and-stock/eu-product-identifiers) and [Product import](/knowledgebase/products-and-stock/product-import).</Info>
+
+  ## Improved
+
+  - **Scheduled Process Picks automations** now include **Pre-Allocated** and **Part Pre-Allocated** orders alongside **Pending** orders. Orders pre-allocated on creation are still processed on your usual schedule. See [Processing picks on a pre-allocated order](/knowledgebase/outbound/pre-allocate-stock#processing-picks-on-a-pre-allocated-order).
 
 </Update>
 
