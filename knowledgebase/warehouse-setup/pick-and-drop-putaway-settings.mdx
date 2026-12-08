@@ -1,0 +1,181 @@
+---
+title: "Suggest Pick and Drop Locations at Goods In"
+description: "Route received storage units through the pick and drop location at the end of an aisle, and keep the putaway location in the aisle a storage unit was actually dropped at."
+sidebarTitle: "Pick and Drop Putaway Settings"
+---
+
+Two warehouse settings control how putaway uses your [pick and drop locations](/knowledgebase/warehouse-setup/pick-and-drop-locations):
+
+- **Suggest Pick and Drop First** — when stock is received, the putaway task sends the storage unit to a pick and drop location in the aisle of its racking location first, then on to the racking.
+- **Match Putaway to Pick/Drop Aisle** — when a storage unit is dropped at a pick and drop location in a different aisle, the follow-on putaway suggests a location in *that* aisle instead.
+
+You can turn them on independently. Both are off by default, and with both off putaway works exactly as it always has.
+
+## Which combination you need
+
+| Suggest Pick and Drop First | Match Putaway to Pick/Drop Aisle | Suggested at goods in | Storage unit dropped at a different aisle's pick and drop |
+|---|---|---|---|
+| Off | Off | Racking location | Original racking location kept |
+| On | Off | Pick and drop in the racking location's aisle | Original racking location kept |
+| Off | On | Racking location | Putaway location moves into that pick and drop's aisle |
+| On | On | Pick and drop in the racking location's aisle | Putaway location moves into that pick and drop's aisle |
+
+As a rule of thumb:
+
+- **Product must stay in its planned area** (putaway groups, fast movers near the front): turn on **Suggest Pick and Drop First** only.
+- **Any aisle is fine for any product** and goods-in staff use whichever pick and drop has space: turn on **Match Putaway to Pick/Drop Aisle** only.
+- **Trucks stay in their own aisle** (VNA or narrow-aisle working): turn on both.
+- **Drivers take stock straight from goods in to the racking**: leave both off.
+
+## Before you turn them on
+
+Neither setting does anything useful until your pick and drop locations are set up to match your aisles.
+
+<Steps>
+<Step title="Create a pick and drop location for each aisle">
+Create a location with the location type **PICKANDDROP** at the end of each aisle it serves. See [Create a Location](/knowledgebase/warehouse-setup/create-a-location).
+</Step>
+<Step title="Give the pick and drop location the aisle it serves">
+On the location's **Details** panel, enter the **Aisle**. It must match the **Aisle** on the racking locations in that aisle exactly, including capitals and leading zeros — `A01`, `a01` and `A1` are three different aisles.
+
+<Warning>
+A pick and drop location with no **Aisle** is never suggested, and dropping stock there never moves a putaway location. Check your racking locations have an **Aisle** too — a location import usually sets it.
+</Warning>
+</Step>
+<Step title="Set the pick and drop location's capacity">
+On the **Capacity** panel, set **Max Storage Units** to the number of storage units the pick and drop location physically holds. Clarus also checks **Max Weight**, **Max Height** and **Max Items** if you set them.
+
+A pick and drop location with no limits is never treated as full, so Clarus will keep suggesting it however many storage units are already there.
+</Step>
+<Step title="Check putaway groups and storage unit types">
+Pick and drop locations go through the same restrictions as racking locations:
+
+- If the account puts away using location putaway groups, add each pick and drop location to the same [location groups](/knowledgebase/warehouse-setup/location-groups) as the racking it serves.
+- If you restrict a pick and drop location's **Allowed Storage Unit Types**, include every storage unit type that will be staged there.
+
+A pick and drop location that fails either check is skipped.
+</Step>
+<Step title="Turn on the settings">
+Go to **Warehouses**, open the warehouse, and expand the **Putaway** panel. Under **Pick and Drop Configuration**, turn on **Suggest Pick and Drop First**, **Match Putaway to Pick/Drop Aisle**, or both, then click **Save**.
+</Step>
+</Steps>
+
+<Tip>
+**Allow Putaway?** does not affect pick and drop suggestions. You can leave it off on pick and drop locations so they are never offered as an ordinary putaway destination.
+</Tip>
+
+## Suggest Pick and Drop First
+
+When a storage unit is received, Clarus works out its racking location exactly as it does today, using the account's [putaway rules](/knowledgebase/inbound/guided-putaway-rules) and location groups. It then looks for a pick and drop location to stage it at on the way.
+
+<Steps>
+<Step title="Clarus picks a pick and drop location">
+A pick and drop location can be suggested when it is active, in the same warehouse, has an **Aisle**, and has room for the storage unit. Putaways already heading to it count against its capacity, so it is never suggested past its limit.
+
+A pick and drop location in the racking location's own aisle is always preferred. Among several candidates, the account's putaway rules decide the order.
+</Step>
+<Step title="The putaway task gets two destinations">
+The task's **Location To** is the pick and drop location, and its **Final Location To** is the racking location. Capacity is reserved at both while the task is open. You can add the **Final Location To** column to the tasks grid to see where each storage unit is ultimately going.
+</Step>
+<Step title="The goods-in operative stages the storage unit">
+The operative completes the putaway into the pick and drop location. Clarus moves the stock there and creates the follow-on putaway task, from the pick and drop location to the racking location.
+</Step>
+<Step title="The driver finishes the putaway">
+The driver takes the follow-on task and puts the storage unit away. The stock only counts as put away, and the receipt line only updates, once this second leg is complete.
+</Step>
+</Steps>
+
+### When the preferred pick and drop location is full
+
+If the pick and drop location in the racking location's aisle is full, Clarus suggests another pick and drop location that has room. If none has room, the putaway goes straight to the racking location, as it would with the setting off.
+
+<Note>
+With only **Suggest Pick and Drop First** on, the racking location does not change when another aisle's pick and drop location is suggested. The driver who picks the storage unit up is sent back to the original aisle. Turn on **Match Putaway to Pick/Drop Aisle** as well if drivers should finish the putaway in the aisle they collect from.
+</Note>
+
+A putaway sent to the warehouse's outbound putaway location, because the product is due out soon, is never routed via a pick and drop location.
+
+## Match Putaway to Pick/Drop Aisle
+
+This applies whenever a storage unit is completed into a pick and drop location, whether Clarus suggested that pick and drop location or the operative chose it.
+
+If the pick and drop location's **Aisle** differs from the aisle of the planned racking location, Clarus suggests a new racking location in the pick and drop location's aisle for the follow-on task. It uses the account's usual putaway rules and location groups, sized on the quantity actually staged.
+
+The original racking location is kept, with no error and nothing to stop the driver, when:
+
+- the setting is off
+- no suitable location in the pick and drop location's aisle has room — Clarus never looks in a third aisle
+- the pick and drop location has no **Aisle**
+
+<Info>
+The aisle of the pick and drop location takes priority over the outbound putaway location. If a storage unit heading for the outbound putaway location is dropped at a pick and drop location in another aisle, the follow-on task moves to that aisle.
+</Info>
+
+## Warn operatives when a pick and drop location is full
+
+Your HHD putaway flows can be configured to check the scanned location before a putaway is completed. If staging the storage unit would take a pick and drop location over any of its limits, the operative sees a warning such as:
+
+```text
+Putting this away here would exceed the location storage unit limit of 2 by 1.
+```
+
+The operative can go **Back** to scan a different location, or press **Next** to continue anyway. The flow can also be configured so the operative has to go back.
+
+- Putaways already heading to the location count towards its limits.
+- Filling a location exactly to its limit does not warn.
+- A location with no limits never warns.
+
+The check is part of your HHD implementation, so contact Clarus support to have it added to your putaway flows.
+
+## Overriding a suggestion
+
+Operatives and drivers can still scan a different location, as they always could.
+
+- Taking a storage unit straight to racking, without stopping at a pick and drop location, is a normal putaway. The planned pick and drop leg is dropped.
+- Completing into a different pick and drop location from the one suggested is allowed. The follow-on task goes to the planned racking location, or into the new aisle if **Match Putaway to Pick/Drop Aisle** is on.
+- Changing a putaway task's **Location To** to a location that is not a pick and drop location removes the pick and drop leg.
+
+## Examples
+
+<AccordionGroup>
+<Accordion title="Any aisle will do, forklift in every aisle (Match Putaway to Pick/Drop Aisle only)">
+A full lorry of 26 storage units is received and the floor has to be cleared for the next delivery. There are 10 aisles, each with a pick and drop location holding 3 storage units, and any product can go in any aisle.
+
+The goods-in team takes each pallet to whichever pick and drop location has space. Each storage unit's putaway location moves into the aisle it was dropped at, so the forklift driver in that aisle scans it and is sent to a location in the aisle they are already working.
+</Accordion>
+<Accordion title="Products kept in planned areas (Suggest Pick and Drop First only)">
+Fast-moving products live in aisles 1 to 3 and bulky products in aisles 8 to 10, controlled by putaway groups.
+
+For each storage unit, Clarus works out the racking location as usual and tells the goods-in operative to take it to the pick and drop location at the end of that aisle. When the aisle 2 pick and drop location is full, the next fast mover is sent to a pick and drop location with room.
+
+An operative drops a storage unit at the aisle 6 pick and drop location by mistake. Its putaway location stays in aisle 2, so the driver who collects it is told to take it to aisle 2 and the product stays in its planned area.
+</Accordion>
+<Accordion title="Narrow aisles, VNA trucks that stay in their aisle (both on)">
+Goods in uses counterbalance trucks that cannot enter the narrow aisles, and each VNA truck works a single aisle.
+
+Eight storage units of one product would normally go to aisle 4, but its pick and drop location holds 3. After the third, Clarus suggests the aisle 5 pick and drop location with a putaway location in aisle 5. When the aisle 7 pick and drop location is blocked and an operative uses aisle 8's instead, the putaway location moves into aisle 8. Every VNA driver puts away from their own pick and drop location without leaving their aisle.
+</Accordion>
+<Accordion title="Wide aisles, one driver does the whole move (both off)">
+A reach truck driver takes each storage unit straight from goods in to its racking location. Occasionally a driver parks one in a pick and drop location at the end of a shift; the next driver picks up the follow-on task and the putaway location stays as originally suggested. Nothing changes for this warehouse.
+</Accordion>
+</AccordionGroup>
+
+## Frequently asked questions
+
+<AccordionGroup>
+<Accordion title="Why wasn't a pick and drop location suggested?">
+Check, in order:
+
+- **Suggest Pick and Drop First** is on for the warehouse the stock was received into.
+- The pick and drop location is active and has an **Aisle**.
+- It has room. Look at its **Location Usage** panel — putaways already heading there count against it.
+- It is in the account's putaway location groups, and allows the storage unit type.
+- The putaway is not going to the outbound putaway location.
+</Accordion>
+<Accordion title="Why was a driver sent to a different aisle from the pick and drop location?">
+The storage unit was staged at a pick and drop location outside its racking location's aisle, and **Match Putaway to Pick/Drop Aisle** is off — or it is on, but nothing in that aisle had room, or the pick and drop location has no **Aisle**.
+</Accordion>
+<Accordion title="Do the settings affect putaway tasks that already exist?">
+**Suggest Pick and Drop First** applies when a putaway task is created at receiving, so existing tasks keep their destination. **Match Putaway to Pick/Drop Aisle** applies when a storage unit is completed into a pick and drop location, so it covers any task staged after you turn it on.
+</Accordion>
+</AccordionGroup>

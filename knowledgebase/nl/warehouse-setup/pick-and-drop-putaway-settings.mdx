@@ -1,0 +1,181 @@
+---
+title: "Pick and Drop Locaties Voorstellen bij Goods In"
+description: "Leid ontvangen opslageenheden via de pick and drop locatie aan het eind van een gangpad, en houd de wegzetlocatie in het gangpad waar een opslageenheid werkelijk is neergezet."
+sidebarTitle: "Pick and Drop Wegzetinstellingen"
+---
+
+Twee magazijninstellingen bepalen hoe wegzetten uw [pick and drop locaties](/knowledgebase/nl/warehouse-setup/pick-and-drop-locations) gebruikt:
+
+- **Eerst Pick & Drop voorstellen** — bij het ontvangen van voorraad stuurt de putaway-taak de opslageenheid eerst naar een pick and drop locatie in het gangpad van de stellinglocatie, en daarna door naar de stelling.
+- **Wegzetten afstemmen op Pick/Drop-gangpad** — wordt een opslageenheid bij een pick and drop locatie in een ander gangpad neergezet, dan stelt de vervolgtaak een locatie in *dat* gangpad voor.
+
+U kunt ze los van elkaar aanzetten. Beide staan standaard uit, en met beide uit werkt wegzetten precies zoals altijd.
+
+## Welke combinatie u nodig heeft
+
+| Eerst Pick & Drop voorstellen | Wegzetten afstemmen op Pick/Drop-gangpad | Voorgesteld bij goods in | Opslageenheid neergezet bij pick and drop van een ander gangpad |
+|---|---|---|---|
+| Uit | Uit | Stellinglocatie | Oorspronkelijke stellinglocatie blijft |
+| Aan | Uit | Pick and drop in het gangpad van de stellinglocatie | Oorspronkelijke stellinglocatie blijft |
+| Uit | Aan | Stellinglocatie | Wegzetlocatie verhuist naar het gangpad van die pick and drop |
+| Aan | Aan | Pick and drop in het gangpad van de stellinglocatie | Wegzetlocatie verhuist naar het gangpad van die pick and drop |
+
+Als vuistregel:
+
+- **Product moet in het geplande gebied blijven** (putaway-groepen, snellopers vooraan): zet alleen **Eerst Pick & Drop voorstellen** aan.
+- **Elk gangpad is goed voor elk product** en goods-in medewerkers gebruiken de pick and drop die ruimte heeft: zet alleen **Wegzetten afstemmen op Pick/Drop-gangpad** aan.
+- **Trucks blijven in hun eigen gangpad** (VNA of smalle gangpaden): zet beide aan.
+- **Chauffeurs brengen voorraad direct van goods in naar de stelling**: laat beide uit.
+
+## Voordat u ze aanzet
+
+Geen van beide instellingen doet iets nuttigs totdat uw pick and drop locaties op uw gangpaden zijn afgestemd.
+
+<Steps>
+<Step title="Maak een pick and drop locatie per gangpad">
+Maak een locatie met locatietype **PICKANDDROP** aan het eind van elk gangpad dat deze bedient. Zie [Een locatie maken](/knowledgebase/nl/warehouse-setup/create-a-location).
+</Step>
+<Step title="Geef de pick and drop locatie het gangpad dat deze bedient">
+Vul op het paneel **Details** van de locatie het **Gangpad** in. Dit moet exact overeenkomen met het **Gangpad** op de stellinglocaties in dat gangpad, inclusief hoofdletters en voorloopnullen — `A01`, `a01` en `A1` zijn drie verschillende gangpaden.
+
+<Warning>
+Een pick and drop locatie zonder **Gangpad** wordt nooit voorgesteld, en voorraad die daar wordt neergezet verplaatst nooit een wegzetlocatie. Controleer dat uw stellinglocaties ook een **Gangpad** hebben — een locatie-import vult dit meestal in.
+</Warning>
+</Step>
+<Step title="Stel de capaciteit van de pick and drop locatie in">
+Stel op het paneel **Capaciteit** **Max. opslageenheden** in op het aantal opslageenheden dat de pick and drop locatie fysiek kan bevatten. Clarus controleert ook **Max. gewicht**, **Max. hoogte** en **Max. items** als u die invult.
+
+Een pick and drop locatie zonder limieten wordt nooit als vol beschouwd, dus Clarus blijft deze voorstellen ongeacht hoeveel opslageenheden er al staan.
+</Step>
+<Step title="Controleer putaway-groepen en opslageenheidstypen">
+Pick and drop locaties doorlopen dezelfde beperkingen als stellinglocaties:
+
+- Zet het account weg met locatie putaway-groepen, voeg dan elke pick and drop locatie toe aan dezelfde [locatiegroepen](/knowledgebase/nl/warehouse-setup/location-groups) als de stelling die deze bedient.
+- Beperkt u de **Toegestane opslageenheidstypen** van een pick and drop locatie, neem dan elk opslageenheidstype op dat daar wordt geparkeerd.
+
+Een pick and drop locatie die niet aan een van beide voldoet, wordt overgeslagen.
+</Step>
+<Step title="Zet de instellingen aan">
+Ga naar **Magazijnen**, open het magazijn en klap het paneel **Wegzetten** uit. Zet onder **Pick & Drop-configuratie** **Eerst Pick & Drop voorstellen**, **Wegzetten afstemmen op Pick/Drop-gangpad** of beide aan, en klik op **Opslaan**.
+</Step>
+</Steps>
+
+<Tip>
+**Wegzet toestaan?** heeft geen invloed op pick and drop voorstellen. U kunt het op pick and drop locaties uit laten, zodat ze nooit als gewone wegzetbestemming worden aangeboden.
+</Tip>
+
+## Eerst Pick & Drop voorstellen
+
+Wanneer een opslageenheid wordt ontvangen, bepaalt Clarus de stellinglocatie precies zoals nu, met de [putaway-regels](/knowledgebase/nl/inbound/guided-putaway-rules) en locatiegroepen van het account. Daarna zoekt Clarus een pick and drop locatie om de opslageenheid onderweg te parkeren.
+
+<Steps>
+<Step title="Clarus kiest een pick and drop locatie">
+Een pick and drop locatie kan worden voorgesteld als deze actief is, in hetzelfde magazijn staat, een **Gangpad** heeft en ruimte heeft voor de opslageenheid. Putaways die er al naartoe gaan tellen mee voor de capaciteit, dus de locatie wordt nooit boven de limiet voorgesteld.
+
+Een pick and drop locatie in het eigen gangpad van de stellinglocatie heeft altijd de voorkeur. Bij meerdere kandidaten bepalen de putaway-regels van het account de volgorde.
+</Step>
+<Step title="De putaway-taak krijgt twee bestemmingen">
+De **Locatie naar** van de taak is de pick and drop locatie, en de **Uiteindelijke locatie naar** is de stellinglocatie. Zolang de taak openstaat wordt op beide capaciteit gereserveerd. U kunt de kolom **Uiteindelijke locatie naar** aan het takengrid toevoegen om te zien waar elke opslageenheid uiteindelijk naartoe gaat.
+</Step>
+<Step title="De goods-in medewerker parkeert de opslageenheid">
+De medewerker voltooit de putaway naar de pick and drop locatie. Clarus verplaatst de voorraad daarheen en maakt de vervolgtaak aan, van de pick and drop locatie naar de stellinglocatie.
+</Step>
+<Step title="De chauffeur rondt de putaway af">
+De chauffeur pakt de vervolgtaak op en zet de opslageenheid weg. De voorraad telt pas als weggezet, en de ontvangstregel wordt pas bijgewerkt, zodra dit tweede deel is voltooid.
+</Step>
+</Steps>
+
+### Als de voorkeurs-pick and drop locatie vol is
+
+Is de pick and drop locatie in het gangpad van de stellinglocatie vol, dan stelt Clarus een andere pick and drop locatie met ruimte voor. Heeft geen enkele ruimte, dan gaat de putaway direct naar de stellinglocatie, zoals met de instelling uit.
+
+<Note>
+Met alleen **Eerst Pick & Drop voorstellen** aan verandert de stellinglocatie niet wanneer de pick and drop locatie van een ander gangpad wordt voorgesteld. De chauffeur die de opslageenheid ophaalt wordt teruggestuurd naar het oorspronkelijke gangpad. Zet ook **Wegzetten afstemmen op Pick/Drop-gangpad** aan als chauffeurs de putaway moeten afronden in het gangpad waar ze ophalen.
+</Note>
+
+Een putaway die naar de uitgaande wegzetlocatie van het magazijn gaat, omdat het product binnenkort uitgaat, wordt nooit via een pick and drop locatie geleid.
+
+## Wegzetten afstemmen op Pick/Drop-gangpad
+
+Dit geldt telkens wanneer een opslageenheid naar een pick and drop locatie wordt voltooid, of Clarus die pick and drop locatie nu heeft voorgesteld of de medewerker hem zelf koos.
+
+Wijkt het **Gangpad** van de pick and drop locatie af van het gangpad van de geplande stellinglocatie, dan stelt Clarus voor de vervolgtaak een nieuwe stellinglocatie in het gangpad van de pick and drop locatie voor. Daarbij gebruikt Clarus de gebruikelijke putaway-regels en locatiegroepen van het account, berekend op de hoeveelheid die werkelijk is geparkeerd.
+
+De oorspronkelijke stellinglocatie blijft behouden, zonder foutmelding en zonder de chauffeur tegen te houden, wanneer:
+
+- de instelling uit staat
+- geen geschikte locatie in het gangpad van de pick and drop locatie ruimte heeft — Clarus zoekt nooit in een derde gangpad
+- de pick and drop locatie geen **Gangpad** heeft
+
+<Info>
+Het gangpad van de pick and drop locatie gaat voor op de uitgaande wegzetlocatie. Wordt een opslageenheid die naar de uitgaande wegzetlocatie gaat bij een pick and drop locatie in een ander gangpad neergezet, dan verhuist de vervolgtaak naar dat gangpad.
+</Info>
+
+## Medewerkers waarschuwen als een pick and drop locatie vol is
+
+Uw HHD putaway-flows kunnen zo worden geconfigureerd dat de gescande locatie wordt gecontroleerd voordat een putaway wordt voltooid. Zou het parkeren van de opslageenheid een pick and drop locatie boven een van de limieten brengen, dan ziet de medewerker een waarschuwing zoals:
+
+```text
+Als dit hier wordt ingeslagen, wordt de opslageenhedenlimiet van de locatie van 2 met 1 overschreden.
+```
+
+De medewerker kan met **Back** een andere locatie scannen, of met **Next** toch doorgaan. De flow kan ook zo worden geconfigureerd dat de medewerker terug moet.
+
+- Putaways die al naar de locatie gaan tellen mee voor de limieten.
+- Een locatie precies tot de limiet vullen geeft geen waarschuwing.
+- Een locatie zonder limieten geeft nooit een waarschuwing.
+
+De controle maakt deel uit van uw HHD-implementatie; neem contact op met Clarus support om deze aan uw putaway-flows toe te voegen.
+
+## Een voorstel overschrijven
+
+Medewerkers en chauffeurs kunnen nog steeds een andere locatie scannen, zoals altijd.
+
+- Een opslageenheid direct naar de stelling brengen, zonder te stoppen bij een pick and drop locatie, is een normale putaway. Het geplande pick and drop deel vervalt.
+- Voltooien naar een andere pick and drop locatie dan voorgesteld is toegestaan. De vervolgtaak gaat naar de geplande stellinglocatie, of naar het nieuwe gangpad als **Wegzetten afstemmen op Pick/Drop-gangpad** aan staat.
+- De **Locatie naar** van een putaway-taak wijzigen naar een locatie die geen pick and drop locatie is, verwijdert het pick and drop deel.
+
+## Voorbeelden
+
+<AccordionGroup>
+<Accordion title="Elk gangpad is goed, heftruck in elk gangpad (alleen Wegzetten afstemmen op Pick/Drop-gangpad)">
+Een volle vrachtwagen met 26 opslageenheden wordt ontvangen en de vloer moet vrij voor de volgende levering. Er zijn 10 gangpaden, elk met een pick and drop locatie voor 3 opslageenheden, en elk product kan in elk gangpad.
+
+Het goods-in team brengt elke pallet naar de pick and drop locatie die ruimte heeft. De wegzetlocatie van elke opslageenheid verhuist naar het gangpad waar deze is neergezet, dus de heftruckchauffeur in dat gangpad scant hem en wordt naar een locatie gestuurd in het gangpad waar hij al werkt.
+</Accordion>
+<Accordion title="Producten in geplande gebieden (alleen Eerst Pick & Drop voorstellen)">
+Snellopers staan in gangpad 1 tot 3 en volumineuze producten in gangpad 8 tot 10, geregeld met putaway-groepen.
+
+Voor elke opslageenheid bepaalt Clarus de stellinglocatie zoals gebruikelijk en vertelt de goods-in medewerker hem naar de pick and drop locatie aan het eind van dat gangpad te brengen. Is de pick and drop locatie van gangpad 2 vol, dan wordt de volgende snelloper naar een pick and drop locatie met ruimte gestuurd.
+
+Een medewerker zet per ongeluk een opslageenheid bij de pick and drop locatie van gangpad 6 neer. De wegzetlocatie blijft in gangpad 2, dus de chauffeur die hem ophaalt moet hem naar gangpad 2 brengen en het product blijft in het geplande gebied.
+</Accordion>
+<Accordion title="Smalle gangpaden, VNA-trucks die in hun gangpad blijven (beide aan)">
+Goods in gebruikt contragewichttrucks die de smalle gangpaden niet in kunnen, en elke VNA-truck werkt in één gangpad.
+
+Acht opslageenheden van één product zouden normaal naar gangpad 4 gaan, maar de pick and drop locatie daar biedt plaats aan 3. Na de derde stelt Clarus de pick and drop locatie van gangpad 5 voor, met een wegzetlocatie in gangpad 5. Is de pick and drop locatie van gangpad 7 geblokkeerd en gebruikt een medewerker die van gangpad 8, dan verhuist de wegzetlocatie naar gangpad 8. Elke VNA-chauffeur zet weg vanaf zijn eigen pick and drop locatie zonder zijn gangpad te verlaten.
+</Accordion>
+<Accordion title="Brede gangpaden, één chauffeur doet de hele verplaatsing (beide uit)">
+Een reachtruckchauffeur brengt elke opslageenheid direct van goods in naar de stellinglocatie. Soms parkeert een chauffeur er een in een pick and drop locatie aan het eind van een dienst; de volgende chauffeur pakt de vervolgtaak op en de wegzetlocatie blijft zoals oorspronkelijk voorgesteld. Voor dit magazijn verandert er niets.
+</Accordion>
+</AccordionGroup>
+
+## Veelgestelde vragen
+
+<AccordionGroup>
+<Accordion title="Waarom werd er geen pick and drop locatie voorgesteld?">
+Controleer in deze volgorde:
+
+- **Eerst Pick & Drop voorstellen** staat aan voor het magazijn waarin de voorraad is ontvangen.
+- De pick and drop locatie is actief en heeft een **Gangpad**.
+- Er is ruimte. Bekijk het paneel **Locatiegebruik** — putaways die er al naartoe gaan tellen mee.
+- De locatie zit in de putaway-locatiegroepen van het account en staat het opslageenheidstype toe.
+- De putaway gaat niet naar de uitgaande wegzetlocatie.
+</Accordion>
+<Accordion title="Waarom werd een chauffeur naar een ander gangpad gestuurd dan dat van de pick and drop locatie?">
+De opslageenheid is geparkeerd bij een pick and drop locatie buiten het gangpad van de stellinglocatie, en **Wegzetten afstemmen op Pick/Drop-gangpad** staat uit — of staat aan, maar niets in dat gangpad had ruimte, of de pick and drop locatie heeft geen **Gangpad**.
+</Accordion>
+<Accordion title="Hebben de instellingen invloed op bestaande putaway-taken?">
+**Eerst Pick & Drop voorstellen** geldt wanneer een putaway-taak bij het ontvangen wordt aangemaakt, dus bestaande taken behouden hun bestemming. **Wegzetten afstemmen op Pick/Drop-gangpad** geldt wanneer een opslageenheid naar een pick and drop locatie wordt voltooid, dus het geldt voor elke taak die wordt geparkeerd nadat u de instelling aanzet.
+</Accordion>
+</AccordionGroup>

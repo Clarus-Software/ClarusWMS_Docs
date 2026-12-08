@@ -82,11 +82,16 @@ Recommended settings:
 - **Allow Picking: No.** Stock parked in a pick and drop location is already committed to a task. Leaving picking off keeps it out of the pool of stock that new picks can be allocated from.
 - **Give it a walk sequence.** The drop task inherits it, which is what makes the second leg sort sensibly into an operator's task list.
 - **Set capacity limits** (maximum storage units, weight, cube) so you can see when a lane is filling up. Location usage is recalculated on every pick and drop move.
+- **Set the Aisle it serves.** Enter the same **Aisle** as the racking it sits beside. Clarus needs it to suggest pick and drop locations at goods in and to keep putaway in the aisle used — see [Suggest Pick and Drop Locations at Goods In](/knowledgebase/warehouse-setup/pick-and-drop-putaway-settings).
 - **Use a clear code convention** such as `PD-A01`, so operators can tell a staging lane from racking at a glance.
 
 <Tip>
 Put pick and drop locations where the handover physically happens — the end of an aisle, the mouth of a bay, beside a pickface — rather than creating one generic lane for the whole warehouse. The walk sequence only helps if it reflects where the stock actually is.
 </Tip>
+
+<Info>
+By default operators choose when to use a pick and drop location for a putaway. To have Clarus suggest one at goods in, or move the putaway into the aisle a storage unit was dropped at, see [Suggest Pick and Drop Locations at Goods In](/knowledgebase/warehouse-setup/pick-and-drop-putaway-settings).
+</Info>
 
 ## Use cases
 
@@ -109,7 +114,9 @@ An operator carrying a pallet reaches the end of their shift, or is pulled onto 
 ## Rules and limits
 
 <Warning>
-A pick and drop location can never be a task's **final** destination. If a task is already heading for a pick and drop location, you cannot redirect it into another one — Clarus rejects it with "A pick and drop task's final destination cannot be another pick and drop location." Pick and drop is always a stop on the way to a real destination, never the end of the journey.
+A pick and drop location can never be a task's **final** destination. A task whose destination is a pick and drop location, with no racking location planned after it, cannot be completed into another pick and drop location — Clarus rejects it with "A pick and drop task's final destination cannot be another pick and drop location." Pick and drop is always a stop on the way to a real destination, never the end of the journey.
+
+A putaway that Clarus routed via a pick and drop location already has its racking location planned, so the operator can complete it into the suggested pick and drop location or a different one.
 </Warning>
 
 - **No chaining.** Because of the rule above, a move can have one pick and drop leg, not a sequence of them.
