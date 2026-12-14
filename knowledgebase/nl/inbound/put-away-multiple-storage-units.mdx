@@ -1,6 +1,6 @@
 ---
 title: "Meerdere opslageenheden in één rit inslaan"
-description: "Scan meerdere opslageenheden in een inslaggroep op de HHD en sla de hele groep in op één locatie, of elke eenheid op een eigen locatie. Inclusief de groepslimiet per magazijn, locatiecontroles en het opnieuw toewijzen of annuleren van groepen."
+description: "Scan meerdere opslageenheden in een inslaggroep op de HHD en sla de hele groep in op één locatie, of elke eenheid op een eigen locatie. Inclusief de groepslimiet per magazijn, locatiecontroles, inslaan in twee stappen via een pick and drop-locatie en het opnieuw toewijzen of annuleren van groepen."
 sidebarTitle: "Meerdere opslageenheden inslaan"
 ---
 
@@ -68,7 +68,7 @@ Elke scan wordt gecontroleerd voordat de opslageenheid aan de groep wordt toegev
 | De opslageenheid heeft geen open inslagtaak | De opslageenheid heeft geen open inslagtaak. |
 | De opslageenheid hoort niet bij de ontvangst of het account waarvoor de groep is gestart | De opslageenheid komt niet overeen met het account of de ontvangst die voor deze inslaggroep is gekozen. |
 | De opslageenheid zit in een andere productlocatiegroep dan de eenheden die al in de groep zitten (bijvoorbeeld diepvries met ambient) | De opslageenheid zit in een andere productlocatiegroep dan de opslageenheden die al in deze inslaggroep zitten. |
-| De opslageenheid zit al in deze groep | Opslageenheid is al aan een opdracht toegevoegd. |
+| De opslageenheid zit al in deze groep, of deze groep heeft haar al op een pick and drop-locatie afgezet | Opslageenheid is al aan een opdracht toegevoegd. |
 | De opslageenheid zit in de groep van een andere medewerker | De opslageenheid zit al in de inslaggroep van een andere HHD-gebruiker. |
 | De groep heeft de limiet van het magazijn bereikt | De inslaggroep heeft de opslageenhedenlimiet van het magazijn bereikt. |
 
@@ -113,6 +113,29 @@ Na **Groep bevestigen >** bij een groep **Op meerdere locaties**:
 
 Vanuit de lijst met opslageenheden kunt u ook op **Meer eenheden scannen >** drukken om meer opslageenheden aan de groep toe te voegen.
 
+## Inslaan via een pick and drop-locatie
+
+Waar inslaan uit twee verplaatsingen bestaat — bijvoorbeeld een palletwagen brengt pallets van de goederenontvangst naar een [pick and drop-locatie](/knowledgebase/nl/warehouse-setup/pick-and-drop-locations) en een VNA-truck brengt ze daarna naar de stelling — kunnen beide stappen als groep worden gedaan. De inslaggroep-processen kunnen worden ingericht in de HHD-menu's die elke truck gebruikt.
+
+<Steps>
+  <Step title="Eerste stap: de groep afzetten op de pick and drop-locatie">
+    Bouw zoals gebruikelijk een groep **Op één locatie** op bij de goederenontvangst. Scan na **Groep bevestigen >** de pick and drop-locatie, of deze nu een van de voorgestelde locaties is of niet, en druk op **Volgende >**. Elke opslageenheid in de groep wordt op de pick and drop-locatie vastgelegd en haar inslagtaak wordt in één handeling voltooid, precies zoals bij een gewone inslag naar een pick and drop-locatie. Elke opslageenheid krijgt een eigen vervolginslagtaak van de pick and drop-locatie naar haar geplande locatie, zonder gebruiker en beschikbaar voor elke medewerker.
+  </Step>
+  <Step title="De groep wordt vrijgegeven">
+    Het afzetten van de groep op de pick and drop-locatie voltooit de groep. Groepen worden niet tussen chauffeurs overgedragen: de opslageenheden zijn vrij voor wie de volgende stap doet.
+  </Step>
+  <Step title="Tweede stap: een nieuwe groep opbouwen bij de pick and drop-locatie">
+    De volgende chauffeur start een nieuwe groep en scant de opslageenheden die op de pick and drop-locatie staan. Hun vervolgtaken worden aan de groep toegevoegd zoals elke open inslagtaak, en de getoonde **Volgende opslageenheid** en **Inslaan naar** komen uit die vervolgtaken. De nieuwe groep hoeft niet dezelfde opslageenheden te bevatten als de groep die ze heeft afgezet.
+  </Step>
+  <Step title="De groep inslaan">
+    Kies **Op één locatie** of **Op meerdere locaties**, dezelfde keuze als bij de goederenontvangst. Twee pallets die samen zijn afgezet kunnen bijvoorbeeld worden gegroepeerd en in één rit op twee aparte stellinglocaties worden ingeslagen. Elke bevestiging voltooit de vervolgtaak en verplaatst de voorraad precies zoals bij een gewone inslag. Pas dan geldt de voorraad als ingeslagen op de goederenontvangst.
+  </Step>
+</Steps>
+
+<Note>
+Een opslageenheid kan niet opnieuw worden gescand in de groep die haar op de pick and drop-locatie heeft afgezet. Rond die groep eerst af en scan de opslageenheid daarna in een nieuwe groep.
+</Note>
+
 ## Locatiecontroles
 
 Is de gescande locatie niet de voorgestelde locatie voor een opslageenheid, dan wordt deze gecontroleerd volgens dezelfde locatieregels als bij een gewone inslag. Bij **Op één locatie** gelden de controles voor alle opslageenheden in de groep samen.
@@ -122,12 +145,13 @@ Is de gescande locatie niet de voorgestelde locatie voor een opslageenheid, dan 
 - in een ander magazijn ligt
 - het type opslageenheid niet accepteert
 - niet in een locatiegroep ligt die is toegestaan voor het product of het account
-- een pick and drop-locatie is (zie [Pick and Drop Locations](/knowledgebase/nl/warehouse-setup/pick-and-drop-locations))
+
+Een pick and drop-locatie wordt voor een groep geaccepteerd. Deze hoeft geen inslag toe te staan, maar de andere controles hierboven gelden er wel voor.
 
 **Waarschuwingen** — u kunt kiezen voor **Toch inslaan >** of **< Terug** wanneer:
 - de groep de gewichtslimiet van de locatie zou overschrijden: *"Als de groep hier wordt ingeslagen, wordt de gewichtslimiet van de locatie van 500 kg met 40 kg overschreden."*
 - de groep de hoogtelimiet van de locatie zou overschrijden: *"…wordt de hoogtelimiet van de locatie van 2,2 m met 0,3 m overschreden."* Hoogtes gaan ervan uit dat de opslageenheden op elkaar zijn gestapeld, en de limiet houdt rekening met de veiligheidsmarge van de locatie.
-- de locatie al andere voorraad bevat: *"De locatie bevat al 3 voorraad: …"* gevolgd door de producten en opslageenheden die er al staan. De eigen opslageenheden van de groep tellen niet mee.
+- de locatie al andere voorraad bevat: *"De locatie bevat al 3 voorraad: …"* gevolgd door de producten en opslageenheden die er al staan. De eigen opslageenheden van de groep tellen niet mee, en deze waarschuwing wordt niet getoond voor een pick and drop-locatie, die juist voorraad hoort te bevatten.
 
 Waarschuwingen blokkeren nooit. Elke waarschuwing die gold toen een groep werd ingeslagen, wordt vastgelegd in het gebeurtenissenlogboek, ongeacht of de medewerker toch is doorgegaan.
 
@@ -177,6 +201,9 @@ Een inslag die door een groep is voltooid, kan pas ongedaan worden gemaakt als d
   </Accordion>
   <Accordion title="Verplaatst de voorraad terwijl de groep wordt opgebouwd?">
     Nee. Opslageenheden blijven op de goederenontvangstlocatie, met ongewijzigde voorraadstatus, totdat er een inslaglocatie voor is bevestigd.
+  </Accordion>
+  <Accordion title="Wordt de opslageenhedenlimiet van de pick and drop-locatie gecontroleerd voor een groep?">
+    Nee. De enige limiet op het aantal opslageenheden in een groep is **Maximum aantal opslageenheden in een groep** van het magazijn. De waarschuwingen voor gewicht en hoogte gelden nog wel wanneer een groep wordt ingeslagen op een pick and drop-locatie die niet de voorgestelde locatie is.
   </Accordion>
   <Accordion title="Werkt multi-scan ook voor transfers, picken of aanvullen?">
     Nee. Multi-scan inslag geldt voor inslagtaken van goederenontvangsten.
