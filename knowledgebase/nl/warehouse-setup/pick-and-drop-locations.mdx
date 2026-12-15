@@ -82,11 +82,16 @@ Aanbevolen instellingen:
 - **Allow Picking: No.** Voorraad die op een pick and drop locatie staat is al aan een taak toegewezen. Picken uitzetten houdt deze voorraad buiten de pool waaruit nieuwe picks worden gealloceerd.
 - **Geef de locatie een walk sequence.** De droptaak neemt deze over, waardoor het tweede deel logisch in de takenlijst van een operator wordt gesorteerd.
 - **Stel capaciteitslimieten in** (maximaal aantal storage units, gewicht, volume) zodat u ziet wanneer een baan vol raakt. De location usage wordt bij elke pick and drop verplaatsing herberekend.
+- **Vul het gangpad in dat de locatie bedient.** Geef hetzelfde **Gangpad** op als de stelling waarnaast de locatie staat. Clarus heeft dit nodig om pick and drop locaties bij goods in voor te stellen en wegzetten in het gebruikte gangpad te houden — zie [Pick and Drop Locaties Voorstellen bij Goods In](/knowledgebase/nl/warehouse-setup/pick-and-drop-putaway-settings).
 - **Gebruik een duidelijke codeconventie** zoals `PD-A01`, zodat operators een tussenstop direct van stelling kunnen onderscheiden.
 
 <Tip>
 Plaats pick and drop locaties daar waar de overdracht fysiek gebeurt — aan het eind van een gangpad, bij de ingang van een bay, naast een pickface — in plaats van één algemene baan voor het hele magazijn. De walk sequence helpt alleen als deze weergeeft waar de voorraad werkelijk staat.
 </Tip>
+
+<Info>
+Standaard kiezen operators zelf wanneer ze een pick and drop locatie gebruiken voor een putaway. Wilt u dat Clarus er een voorstelt bij goods in, of de putaway verplaatst naar het gangpad waar een opslageenheid is neergezet, zie dan [Pick and Drop Locaties Voorstellen bij Goods In](/knowledgebase/nl/warehouse-setup/pick-and-drop-putaway-settings).
+</Info>
 
 ## Toepassingen
 
@@ -109,7 +114,9 @@ Een operator met een pallet komt aan het eind van zijn shift, of wordt op een pr
 ## Regels en beperkingen
 
 <Warning>
-Een pick and drop locatie kan nooit de **eind**bestemming van een taak zijn. Als een taak al naar een pick and drop locatie gaat, kunt u hem niet omleiden naar een andere — Clarus wijst dit af met "A pick and drop task's final destination cannot be another pick and drop location." Pick and drop is altijd een tussenstop op weg naar een echte bestemming, nooit het eindpunt.
+Een pick and drop locatie kan nooit de **eind**bestemming van een taak zijn. Een taak waarvan de bestemming een pick and drop locatie is, zonder geplande stellinglocatie daarna, kan niet naar een andere pick and drop locatie worden voltooid — Clarus wijst dit af met "A pick and drop task's final destination cannot be another pick and drop location." Pick and drop is altijd een tussenstop op weg naar een echte bestemming, nooit het eindpunt.
+
+Een putaway die Clarus via een pick and drop locatie heeft geleid, heeft de stellinglocatie al gepland, dus de operator kan hem voltooien naar de voorgestelde pick and drop locatie of naar een andere.
 </Warning>
 
 - **Geen kettingen.** Door bovenstaande regel kan een verplaatsing één pick and drop deel hebben, geen reeks ervan.
