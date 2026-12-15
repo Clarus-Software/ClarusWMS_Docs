@@ -1,16 +1,32 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "ClarusWMS",
+  "name": "Clarus WMS",
   "colors": {
-    "primary": "#1D4763",
-    "light": "#6B9DC2",
-    "dark": "#B1C5DE"
+    "primary": "#03162E",
+    "light": "#89E3AA",
+    "dark": "#03162E"
   },
   "background": {
-    "decoration": "gradient"
+    "decoration": "gradient",
+    "color": {
+      "dark": "#03162E"
+    }
   },
   "favicon": "/favicon.png",
+  "fonts": {
+    "heading": {
+      "family": "Space Grotesk",
+      "weight": 300
+    },
+    "body": {
+      "family": "Work Sans",
+      "weight": 400
+    }
+  },
+  "appearance": {
+    "default": "dark"
+  },
   "api": {
     "playground": {
       "display": "interactive"
@@ -35,14 +51,16 @@
             "public": true,
             "groups": [
               {
-                "group": "🏠 Overview",
+                "group": "Overview",
+                "icon": "house",
                 "pages": [
                   "index"
                 ],
                 "public": true
               },
               {
-                "group": "🔑 Account & Sign-in",
+                "group": "Account & Sign-in",
+                "icon": "key",
                 "pages": [
                   {
                     "group": "Multi-Factor Authentication",
@@ -70,7 +88,8 @@
                 "public": true
               },
               {
-                "group": "🧭 Using Clarus",
+                "group": "Using Clarus",
+                "icon": "compass",
                 "pages": [
                   "knowledgebase/reporting/customise-data-grids",
                   "knowledgebase/reporting/data-grid-columns"
@@ -78,7 +97,8 @@
                 "public": true
               },
               {
-                "group": "⚙️ System Setup",
+                "group": "System Setup",
+                "icon": "gear",
                 "pages": [
                   {
                     "group": "Users & Roles",
@@ -133,6 +153,7 @@
                         "expanded": false,
                         "pages": [
                           "knowledgebase/warehouse-setup/create-a-location",
+                          "knowledgebase/warehouse-setup/pick-and-drop-locations",
                           "knowledgebase/warehouse-setup/location-import",
                           "knowledgebase/warehouse-setup/location-groups",
                           "knowledgebase/warehouse-setup/location-check-digits",
@@ -189,7 +210,8 @@
                 "public": true
               },
               {
-                "group": "📦 Products & Stock",
+                "group": "Products & Stock",
+                "icon": "box",
                 "pages": [
                   "knowledgebase/products-and-stock/add-new-products",
                   "knowledgebase/advanced/serial-number-tracking",
@@ -200,6 +222,8 @@
                   "knowledgebase/products-and-stock/create-a-bill-of-materials-bom",
                   "knowledgebase/products-and-stock/bom-import",
                   "knowledgebase/products-and-stock/hazardous-phrase-assignment",
+                  "knowledgebase/products-and-stock/destination-customs-overrides",
+                  "knowledgebase/products-and-stock/eu-product-identifiers",
                   {
                     "group": "Stock Management",
                     "expanded": false,
@@ -234,6 +258,7 @@
                           "knowledgebase/warehouse-setup/replenishment/continuous",
                           "knowledgebase/warehouse-setup/replenishment/demand",
                           "knowledgebase/warehouse-setup/replenishment/order-volume",
+                          "knowledgebase/warehouse-setup/replenishment/replenishment-configuration",
                           "knowledgebase/warehouse-setup/replenishment/combining-strategies",
                           "knowledgebase/warehouse-setup/replenishment/on-hold-picks"
                         ],
@@ -246,7 +271,8 @@
                 "public": true
               },
               {
-                "group": "🏭 Warehouse Operations",
+                "group": "Warehouse Operations",
+                "icon": "warehouse",
                 "pages": [
                   "knowledgebase/getting-started/use-the-booking-diary",
                   {
@@ -259,9 +285,11 @@
                       "knowledgebase/inbound/pre-receipt-putaway-labels",
                       "knowledgebase/inbound/guided-putaway-rules",
                       "knowledgebase/inbound/put-away-products-via-groups",
+                      "knowledgebase/inbound/put-away-multiple-storage-units",
                       "knowledgebase/inbound/confirm-all-button",
                       "knowledgebase/inbound/cancel-a-receipt",
                       "knowledgebase/inbound/cancel-receive-tasks",
+                      "knowledgebase/inbound/short-receipt-lines",
                       "knowledgebase/inbound/goods-in-report",
                       "knowledgebase/advanced/date-validation",
                       {
@@ -287,6 +315,7 @@
                           "knowledgebase/outbound/create-a-sales-order",
                           "knowledgebase/outbound/create-a-sales-order-without-selecting-a-warehouse",
                           "knowledgebase/outbound/amend-order-line-quantities",
+                          "knowledgebase/outbound/pre-allocate-stock",
                           "knowledgebase/outbound/order-import"
                         ],
                         "public": true
@@ -314,6 +343,7 @@
                         "expanded": false,
                         "pages": [
                           "knowledgebase/outbound/packing-desk",
+                          "knowledgebase/outbound/cancel-a-pack-task",
                           "knowledgebase/outbound/pre-requisites-for-shipments",
                           "knowledgebase/outbound/dispatching-loads",
                           "knowledgebase/outbound/delivery-addresses",
@@ -351,16 +381,20 @@
                 "public": true
               },
               {
-                "group": "📱 Handheld Devices (HHD)",
+                "group": "Handheld Devices (HHD)",
+                "icon": "mobile",
                 "pages": [
+                  "knowledgebase/hardware/hhd-activity-modes",
                   "knowledgebase/hardware/hhd-conditions",
                   "knowledgebase/hardware/hhd-previews-duplication",
+                  "knowledgebase/hardware/hhd-settings",
                   "knowledgebase/hardware/image-capture"
                 ],
                 "public": true
               },
               {
-                "group": "💷 Financial & Reporting",
+                "group": "Financial & Reporting",
+                "icon": "chart-line",
                 "pages": [
                   {
                     "group": "Charges",
@@ -373,6 +407,7 @@
                       "knowledgebase/financial/commercial-invoices",
                       "knowledgebase/financial/pick-charge-subtypes",
                       "knowledgebase/financial/recurring-charges",
+                      "knowledgebase/financial/step-pricing",
                       "knowledgebase/troubleshooting/no-charge-applied"
                     ],
                     "public": true
@@ -402,6 +437,7 @@
                       "knowledgebase/reporting/select-and-group-data-by-warehouse",
                       "knowledgebase/reporting/goods-out-report",
                       "knowledgebase/reporting/sell-by-date-report",
+                      "knowledgebase/reporting/user-activity",
                       "knowledgebase/reporting/set-up-scheduled-reports",
                       "knowledgebase/reporting/remove-a-scheduled-report"
                     ],
@@ -411,7 +447,8 @@
                 "public": true
               },
               {
-                "group": "📂 SFTP",
+                "group": "SFTP",
+                "icon": "folder-open",
                 "pages": [
                   "knowledgebase/integrations/use-sftp-for-imports",
                   {
@@ -428,6 +465,7 @@
                       "knowledgebase/accounts/account-assignments",
                       "knowledgebase/warehouse-setup/location-import",
                       "knowledgebase/outbound/address-import",
+                      "knowledgebase/integrations/edi-quality-stock-hold",
                       "knowledgebase/integrations/bespoke-imports"
                     ],
                     "public": true
@@ -446,6 +484,7 @@
                     "group": "Troubleshooting",
                     "expanded": false,
                     "pages": [
+                      "knowledgebase/troubleshooting/import-logs",
                       "knowledgebase/troubleshooting/sftp-upload-errors",
                       "knowledgebase/troubleshooting/import-errors"
                     ],
@@ -455,7 +494,8 @@
                 "public": true
               },
               {
-                "group": "⚡ Automations",
+                "group": "Automations",
+                "icon": "bolt",
                 "pages": [
                   {
                     "group": "Webhooks",
@@ -489,7 +529,8 @@
                 "public": true
               },
               {
-                "group": "🔌 Integration",
+                "group": "Integration",
+                "icon": "plug",
                 "pages": [
                   "knowledgebase/integrations/marketplace-integrations",
                   {
@@ -532,10 +573,48 @@
                 "public": true
               },
               {
-                "group": "🛡️ Compliance",
+                "group": "AI Assistant",
+                "icon": "robot",
+                "pages": [
+                  "knowledgebase/ai-assistant/overview",
+                  "knowledgebase/ai-assistant/access-and-controls",
+                  "knowledgebase/ai-assistant/credits-and-usage",
+                  {
+                    "group": "Messaging channels",
+                    "expanded": false,
+                    "pages": [
+                      "knowledgebase/ai-assistant/messaging-channels",
+                      "knowledgebase/ai-assistant/connect-slack",
+                      "knowledgebase/ai-assistant/connect-whatsapp",
+                      "knowledgebase/ai-assistant/connect-teams"
+                    ],
+                    "public": true
+                  }
+                ],
+                "public": true
+              },
+              {
+                "group": "Compliance",
+                "icon": "shield-check",
                 "pages": [
                   "knowledgebase/security/subprocessors",
+                  "knowledgebase/security/ai-data-protection",
                   "knowledgebase/security/database-backup"
+                ],
+                "public": true
+              }
+            ]
+          },
+          {
+            "tab": "Product Updates",
+            "public": true,
+            "groups": [
+              {
+                "group": "Product Updates",
+                "icon": "rocket",
+                "pages": [
+                  "product-updates/overview",
+                  "product-updates/changelog"
                 ],
                 "public": true
               }
@@ -672,7 +751,8 @@
             "public": true,
             "groups": [
               {
-                "group": "🔑 Account & Inloggen",
+                "group": "Account & Inloggen",
+                "icon": "key",
                 "pages": [
                   {
                     "group": "Multi-Factor Authenticatie",
@@ -700,7 +780,8 @@
                 "public": true
               },
               {
-                "group": "🧭 Clarus gebruiken",
+                "group": "Clarus gebruiken",
+                "icon": "compass",
                 "pages": [
                   "knowledgebase/nl/reporting/customise-data-grids",
                   "knowledgebase/nl/reporting/data-grid-columns"
@@ -708,7 +789,8 @@
                 "public": true
               },
               {
-                "group": "⚙️ Systeeminstellingen",
+                "group": "Systeeminstellingen",
+                "icon": "gear",
                 "pages": [
                   {
                     "group": "Gebruikers & Rollen",
@@ -763,6 +845,7 @@
                         "expanded": false,
                         "pages": [
                           "knowledgebase/nl/warehouse-setup/create-a-location",
+                          "knowledgebase/nl/warehouse-setup/pick-and-drop-locations",
                           "knowledgebase/nl/warehouse-setup/location-import",
                           "knowledgebase/nl/warehouse-setup/location-groups",
                           "knowledgebase/nl/warehouse-setup/location-check-digits",
@@ -819,7 +902,8 @@
                 "public": true
               },
               {
-                "group": "📦 Producten & Voorraad",
+                "group": "Producten & Voorraad",
+                "icon": "box",
                 "pages": [
                   "knowledgebase/nl/products-and-stock/add-new-products",
                   "knowledgebase/nl/advanced/serial-number-tracking",
@@ -830,6 +914,8 @@
                   "knowledgebase/nl/products-and-stock/create-a-bill-of-materials-bom",
                   "knowledgebase/nl/products-and-stock/bom-import",
                   "knowledgebase/nl/products-and-stock/hazardous-phrase-assignment",
+                  "knowledgebase/nl/products-and-stock/destination-customs-overrides",
+                  "knowledgebase/nl/products-and-stock/eu-product-identifiers",
                   {
                     "group": "Voorraadbeheer",
                     "expanded": false,
@@ -864,6 +950,7 @@
                           "knowledgebase/nl/warehouse-setup/replenishment/continuous",
                           "knowledgebase/nl/warehouse-setup/replenishment/demand",
                           "knowledgebase/nl/warehouse-setup/replenishment/order-volume",
+                          "knowledgebase/nl/warehouse-setup/replenishment/replenishment-configuration",
                           "knowledgebase/nl/warehouse-setup/replenishment/combining-strategies",
                           "knowledgebase/nl/warehouse-setup/replenishment/on-hold-picks"
                         ],
@@ -876,7 +963,8 @@
                 "public": true
               },
               {
-                "group": "🏭 Magazijnoperaties",
+                "group": "Magazijnoperaties",
+                "icon": "warehouse",
                 "pages": [
                   "knowledgebase/nl/getting-started/use-the-booking-diary",
                   {
@@ -889,9 +977,11 @@
                       "knowledgebase/nl/inbound/pre-receipt-putaway-labels",
                       "knowledgebase/nl/inbound/guided-putaway-rules",
                       "knowledgebase/nl/inbound/put-away-products-via-groups",
+                      "knowledgebase/nl/inbound/put-away-multiple-storage-units",
                       "knowledgebase/nl/inbound/confirm-all-button",
                       "knowledgebase/nl/inbound/cancel-a-receipt",
                       "knowledgebase/nl/inbound/cancel-receive-tasks",
+                      "knowledgebase/nl/inbound/short-receipt-lines",
                       "knowledgebase/nl/inbound/goods-in-report",
                       "knowledgebase/nl/advanced/date-validation",
                       {
@@ -917,6 +1007,7 @@
                           "knowledgebase/nl/outbound/create-a-sales-order",
                           "knowledgebase/nl/outbound/create-a-sales-order-without-selecting-a-warehouse",
                           "knowledgebase/nl/outbound/amend-order-line-quantities",
+                          "knowledgebase/nl/outbound/pre-allocate-stock",
                           "knowledgebase/nl/outbound/order-import"
                         ],
                         "public": true
@@ -944,6 +1035,7 @@
                         "expanded": false,
                         "pages": [
                           "knowledgebase/nl/outbound/packing-desk",
+                          "knowledgebase/nl/outbound/cancel-a-pack-task",
                           "knowledgebase/nl/outbound/pre-requisites-for-shipments",
                           "knowledgebase/nl/outbound/dispatching-loads",
                           "knowledgebase/nl/outbound/delivery-addresses",
@@ -981,16 +1073,20 @@
                 "public": true
               },
               {
-                "group": "📱 Handheld Devices (HHD)",
+                "group": "Handheld Devices (HHD)",
+                "icon": "mobile",
                 "pages": [
+                  "knowledgebase/nl/hardware/hhd-activity-modes",
                   "knowledgebase/nl/hardware/hhd-conditions",
                   "knowledgebase/nl/hardware/hhd-previews-duplication",
+                  "knowledgebase/nl/hardware/hhd-settings",
                   "knowledgebase/nl/hardware/image-capture"
                 ],
                 "public": true
               },
               {
-                "group": "💷 Financieel & Rapportage",
+                "group": "Financieel & Rapportage",
+                "icon": "chart-line",
                 "pages": [
                   {
                     "group": "Kosten",
@@ -1003,6 +1099,7 @@
                       "knowledgebase/nl/financial/commercial-invoices",
                       "knowledgebase/nl/financial/pick-charge-subtypes",
                       "knowledgebase/nl/financial/recurring-charges",
+                      "knowledgebase/nl/financial/step-pricing",
                       "knowledgebase/nl/troubleshooting/no-charge-applied"
                     ],
                     "public": true
@@ -1032,6 +1129,7 @@
                       "knowledgebase/nl/reporting/select-and-group-data-by-warehouse",
                       "knowledgebase/nl/reporting/goods-out-report",
                       "knowledgebase/nl/reporting/sell-by-date-report",
+                      "knowledgebase/nl/reporting/user-activity",
                       "knowledgebase/nl/reporting/set-up-scheduled-reports",
                       "knowledgebase/nl/reporting/remove-a-scheduled-report"
                     ],
@@ -1041,7 +1139,8 @@
                 "public": true
               },
               {
-                "group": "📂 SFTP",
+                "group": "SFTP",
+                "icon": "folder-open",
                 "pages": [
                   "knowledgebase/nl/integrations/use-sftp-for-imports",
                   {
@@ -1058,6 +1157,7 @@
                       "knowledgebase/nl/accounts/account-assignments",
                       "knowledgebase/nl/warehouse-setup/location-import",
                       "knowledgebase/nl/outbound/address-import",
+                      "knowledgebase/nl/integrations/edi-quality-stock-hold",
                       "knowledgebase/nl/integrations/bespoke-imports"
                     ],
                     "public": true
@@ -1076,6 +1176,7 @@
                     "group": "Troubleshooting",
                     "expanded": false,
                     "pages": [
+                      "knowledgebase/nl/troubleshooting/import-logs",
                       "knowledgebase/nl/troubleshooting/sftp-upload-errors",
                       "knowledgebase/nl/troubleshooting/import-errors"
                     ],
@@ -1085,7 +1186,8 @@
                 "public": true
               },
               {
-                "group": "⚡ Automatiseringen",
+                "group": "Automatiseringen",
+                "icon": "bolt",
                 "pages": [
                   {
                     "group": "Webhooks",
@@ -1119,7 +1221,8 @@
                 "public": true
               },
               {
-                "group": "💻 Bouwen met de Clarus API",
+                "group": "Bouwen met de Clarus API",
+                "icon": "code",
                 "pages": [
                   "knowledgebase/nl/integrations/api-overview",
                   "knowledgebase/nl/integrations/api-authentication",
@@ -1130,7 +1233,8 @@
                 "public": true
               },
               {
-                "group": "🔌 Integratie",
+                "group": "Integratie",
+                "icon": "plug",
                 "pages": [
                   "knowledgebase/nl/integrations/marketplace-integrations",
                   {
@@ -1173,10 +1277,48 @@
                 "public": true
               },
               {
-                "group": "🛡️ Compliance",
+                "group": "AI Assistant",
+                "icon": "robot",
+                "pages": [
+                  "knowledgebase/nl/ai-assistant/overview",
+                  "knowledgebase/nl/ai-assistant/access-and-controls",
+                  "knowledgebase/nl/ai-assistant/credits-and-usage",
+                  {
+                    "group": "Berichtenkanalen",
+                    "expanded": false,
+                    "pages": [
+                      "knowledgebase/nl/ai-assistant/messaging-channels",
+                      "knowledgebase/nl/ai-assistant/connect-slack",
+                      "knowledgebase/nl/ai-assistant/connect-whatsapp",
+                      "knowledgebase/nl/ai-assistant/connect-teams"
+                    ],
+                    "public": true
+                  }
+                ],
+                "public": true
+              },
+              {
+                "group": "Compliance",
+                "icon": "shield-check",
                 "pages": [
                   "knowledgebase/nl/security/subprocessors",
+                  "knowledgebase/nl/security/ai-data-protection",
                   "knowledgebase/nl/security/database-backup"
+                ],
+                "public": true
+              }
+            ]
+          },
+          {
+            "tab": "Productupdates",
+            "public": true,
+            "groups": [
+              {
+                "group": "Productupdates",
+                "icon": "rocket",
+                "pages": [
+                  "product-updates/nl/overview",
+                  "product-updates/nl/changelog"
                 ],
                 "public": true
               }
