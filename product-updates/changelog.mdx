@@ -5,6 +5,22 @@ rss: true
 public: true
 ---
 
+<Update label="December 2026" description="15 December 2026" rss={{ title: "December 2026: raw-body file uploads removed from the API", description: "From 15 December 2026 the API's file upload endpoints accept multipart/form-data only. Sending the raw file as the request body stops working." }}>
+
+  ## Raw-body file uploads removed from the API
+
+  From **15 December 2026**, the API's file upload endpoints only accept `multipart/form-data`, with the file in a `file` field. This replaces the old way of sending the raw file as the request body with `Content-Type` and `Content-Disposition: attachment; filename="…"` headers, which has been deprecated since October.
+
+  - It affects the document upload, template, template header and footer, automation action parameter and custom carrier type attachment, logo and RF implementation restore endpoints.
+  - A request without a multipart `file` field is rejected with a `422`.
+  - The web app, the handheld and automations already use multipart, so nothing changes there.
+
+  <Warning>If your own integration uploads files to Clarus through the API, it must now send them as multipart. Clarus takes the file name and MIME type from the uploaded file.</Warning>
+
+  <Info>See the [API reference](/api-reference/introduction).</Info>
+
+</Update>
+
 <Update label="November 2026" description="30 October–27 November 2026" rss={{ title: "November 2026: pre-allocate stock, import logs, cancel a single pack task, destination customs overrides, EU product identifiers", description: "Reserve stock for a sales order before picking, by hand, in one click or automatically on creation; see, retry and upload import files; cancel one order's pack task; and send country-specific customs details and EU product identifiers to carriers." }}>
 
   ## Pre-allocate stock to sales orders

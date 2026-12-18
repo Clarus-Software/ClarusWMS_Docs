@@ -154,6 +154,7 @@
                         "pages": [
                           "knowledgebase/warehouse-setup/create-a-location",
                           "knowledgebase/warehouse-setup/pick-and-drop-locations",
+                          "knowledgebase/warehouse-setup/pick-and-drop-putaway-settings",
                           "knowledgebase/warehouse-setup/location-import",
                           "knowledgebase/warehouse-setup/location-groups",
                           "knowledgebase/warehouse-setup/location-check-digits",
@@ -285,6 +286,7 @@
                       "knowledgebase/inbound/pre-receipt-putaway-labels",
                       "knowledgebase/inbound/guided-putaway-rules",
                       "knowledgebase/inbound/put-away-products-via-groups",
+                      "knowledgebase/inbound/put-away-multiple-storage-units",
                       "knowledgebase/inbound/confirm-all-button",
                       "knowledgebase/inbound/cancel-a-receipt",
                       "knowledgebase/inbound/cancel-receive-tasks",
@@ -845,6 +847,7 @@
                         "pages": [
                           "knowledgebase/nl/warehouse-setup/create-a-location",
                           "knowledgebase/nl/warehouse-setup/pick-and-drop-locations",
+                          "knowledgebase/nl/warehouse-setup/pick-and-drop-putaway-settings",
                           "knowledgebase/nl/warehouse-setup/location-import",
                           "knowledgebase/nl/warehouse-setup/location-groups",
                           "knowledgebase/nl/warehouse-setup/location-check-digits",
@@ -976,6 +979,7 @@
                       "knowledgebase/nl/inbound/pre-receipt-putaway-labels",
                       "knowledgebase/nl/inbound/guided-putaway-rules",
                       "knowledgebase/nl/inbound/put-away-products-via-groups",
+                      "knowledgebase/nl/inbound/put-away-multiple-storage-units",
                       "knowledgebase/nl/inbound/confirm-all-button",
                       "knowledgebase/nl/inbound/cancel-a-receipt",
                       "knowledgebase/nl/inbound/cancel-receive-tasks",

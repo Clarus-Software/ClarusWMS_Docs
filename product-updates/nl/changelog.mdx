@@ -5,6 +5,22 @@ rss: true
 public: true
 ---
 
+<Update label="December 2026" description="15 december 2026" rss={{ title: "December 2026: uploads met ruwe request body verwijderd uit de API", description: "Vanaf 15 december 2026 accepteren de upload-endpoints van de API alleen nog multipart/form-data. Het bestand als ruwe request body versturen werkt dan niet meer." }}>
+
+  ## Uploads met ruwe request body verwijderd uit de API
+
+  Vanaf **15 december 2026** accepteren de upload-endpoints van de API alleen nog `multipart/form-data`, met het bestand in een `file`-veld. Dit vervangt de oude manier waarbij het bestand als ruwe request body werd verstuurd met de headers `Content-Type` en `Content-Disposition: attachment; filename="…"`, die sinds oktober verouderd is.
+
+  - Dit geldt voor de endpoints voor documentupload, templates, template-headers en -footers, bijlagen van automatiseringsactieparameters en aangepaste vervoerderstypen, logo's en het herstellen van RF-implementaties.
+  - Een verzoek zonder multipart `file`-veld wordt geweigerd met een `422`.
+  - De webapp, de handheld en automatiseringen gebruiken al multipart, dus daar verandert niets.
+
+  <Warning>Uploadt uw eigen koppeling bestanden naar Clarus via de API? Dan moet deze ze nu als multipart versturen. Clarus haalt de bestandsnaam en het MIME-type uit het geüploade bestand.</Warning>
+
+  <Info>Zie de [API-referentie](/api-reference/introduction).</Info>
+
+</Update>
+
 <Update label="November 2026" description="30 oktober–27 november 2026" rss={{ title: "November 2026: voorraad pre-alloceren, importlogs, één inpaktaak annuleren, douanegegevens per bestemming, EU-productidentificaties", description: "Reserveer voorraad voor een verkooporder vóór het picken, handmatig, in één klik of automatisch bij het aanmaken; bekijk, verwerk opnieuw en upload importbestanden; annuleer de inpaktaak van één order; en stuur landspecifieke douanegegevens en EU-productidentificaties naar vervoerders." }}>
 
   ## Voorraad pre-alloceren aan verkooporders
