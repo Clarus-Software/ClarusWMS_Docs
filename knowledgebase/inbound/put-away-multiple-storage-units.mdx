@@ -1,6 +1,6 @@
 ---
 title: "Put Away Multiple Storage Units in One Trip"
-description: "Scan several storage units into a put away group on the HHD, then put the whole group away to one location or each unit to its own location. Covers the warehouse group limit, location checks, and reassigning or cancelling groups from the Jobs screen."
+description: "Scan several storage units into a put away group on the HHD, then put the whole group away to one location or each unit to its own location. Covers the warehouse group limit, location checks, two-leg put away through a pick and drop location, and reassigning or cancelling groups from the Jobs screen."
 sidebarTitle: "Put Away Multiple Storage Units"
 ---
 
@@ -68,7 +68,7 @@ Every scan is checked before the storage unit joins the group. If a check fails,
 | The storage unit has no open put away task | Storage unit has no open putaway task. |
 | The storage unit isn't from the receipt or account the group was started for | Storage unit does not match the account or receipt chosen for this putaway group. |
 | The storage unit is in a different product location group from the units already in the group (for example, frozen with ambient) | Storage unit is in a different product location group from the storage units already in this putaway group. |
-| The storage unit is already in this group | Storage unit was already added to a job. |
+| The storage unit is already in this group, or this group already dropped it at a pick and drop location | Storage unit was already added to a job. |
 | The storage unit is in another operator's group | Storage unit is already in *username*'s putaway group. |
 | The group has reached the warehouse limit | The putaway group has reached the warehouse's storage unit limit. |
 
@@ -113,6 +113,29 @@ After **Confirm Group >** on a **To Multiple Locations** group:
 
 From the storage unit list you can also press **Scan More Units >** to add more storage units to the group.
 
+## Put away through a pick and drop location
+
+Where put away is two moves — for example a pump truck takes pallets from the goods in bay to a [pick and drop location](/knowledgebase/warehouse-setup/pick-and-drop-locations), then a VNA truck takes them on to the racking — both legs can be done as a group. The put away group processes can be configured on the HHD menus each truck uses.
+
+<Steps>
+  <Step title="First leg: drop the group at the pick and drop location">
+    Build a **To One Location** group at goods in as normal. After **Confirm Group >**, scan the pick and drop location, whether or not it is one of the suggested locations, and press **Next >**. Every storage unit in the group is recorded at the pick and drop location and its put away task is completed in one action, exactly as a single put away into a pick and drop location does. Each storage unit gets its own follow-on put away task from the pick and drop location to its planned location, unassigned and available to any operator.
+  </Step>
+  <Step title="The group is released">
+    Dropping the group at the pick and drop location completes it. Groups are not handed between drivers: the storage units are free for whoever does the next leg.
+  </Step>
+  <Step title="Second leg: build a fresh group at the pick and drop location">
+    The next driver starts a new group and scans the storage units waiting at the pick and drop location. Their follow-on tasks join the group like any open put away task, and the **Next Storage Unit** and **Put Away To** shown come from those follow-on tasks. The new group doesn't have to contain the same storage units as the group that dropped them.
+  </Step>
+  <Step title="Put the group away">
+    Choose **To One Location** or **To Multiple Locations**, the same choice you have at goods in. For example, two pallets dropped together can be grouped and put away to two separate rack locations in one trip. Each confirmation completes the follow-on task and moves the stock exactly as a single put away does. Only then is the stock treated as put away on the goods in receipt.
+  </Step>
+</Steps>
+
+<Note>
+A storage unit can't be scanned back into the group that dropped it at the pick and drop location. Finish that group first, then scan the storage unit into a new one.
+</Note>
+
 ## Location checks
 
 When the location you scan isn't the suggested location for a storage unit, it is checked against the same location rules as a single put away. For **To One Location** the checks cover every storage unit in the group together.
@@ -122,12 +145,13 @@ When the location you scan isn't the suggested location for a storage unit, it i
 - is in a different warehouse
 - doesn't accept the storage unit's type
 - isn't in a location group allowed for the product or account
-- is a pick and drop location (see [Pick and Drop Locations](/knowledgebase/warehouse-setup/pick-and-drop-locations))
+
+A pick and drop location is accepted for a group. It doesn't need to allow put away, but the other checks above still apply to it.
 
 **Warnings** — you can choose **Put Away Anyway >** or **< Back** when:
 - the group would go over the location's weight limit: *"Putting the group here would exceed the location weight limit of 500 kg by 40 kg."*
 - the group would go over the location's height limit: *"…exceed the location height limit of 2.2 m by 0.3 m."* Heights assume the storage units are stacked on top of each other, and the limit allows for the location's safety clearance.
-- the location already holds other stock: *"The location already holds 3 stock: …"* followed by the products and storage units already there. The group's own storage units don't count.
+- the location already holds other stock: *"The location already holds 3 stock: …"* followed by the products and storage units already there. The group's own storage units don't count, and this warning isn't shown for a pick and drop location, which is expected to hold stock.
 
 Warnings never block. Each warning that applied when a group was put away is recorded in the event log, whether or not the operator went ahead.
 
@@ -177,6 +201,9 @@ A put away completed by a group can't be uncompleted until the whole group is fi
   </Accordion>
   <Accordion title="Does stock move while the group is being built?">
     No. Storage units stay at their goods in location, with stock status unchanged, until a put away location is confirmed for them.
+  </Accordion>
+  <Accordion title="Is the pick and drop location's storage unit limit checked for a group?">
+    No. The only limit on how many storage units a group can hold is the warehouse's **Maximum Storage Units in a Group**. The weight and height warnings still apply when a group is put away to a pick and drop location that isn't its suggested location.
   </Accordion>
   <Accordion title="Does multi-scan work for transfers, picking or replenishment?">
     No. Multi-scan put away covers put away tasks from goods in receipts.
