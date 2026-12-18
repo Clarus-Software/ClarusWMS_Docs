@@ -5,6 +5,25 @@ rss: true
 public: true
 ---
 
+<Update label="Mid-December 2026" description="11–18 December 2026" rss={{ title: "December 2026: suggest pick and drop locations at goods in", description: "Route received storage units through the pick and drop location at the end of an aisle, and keep putaway in the aisle a storage unit was dropped at." }}>
+
+  ## Suggest pick and drop locations at goods in
+
+  Two new warehouse settings let putaway use your pick and drop locations automatically. Turn them on independently under **Warehouses** > **Putaway** > **Pick and Drop Configuration**.
+
+  - **Suggest Pick and Drop First** sends each received storage unit to the pick and drop location in its racking location's aisle first, then on to the racking. If that one is full, Clarus suggests another with room.
+  - **Match Putaway to Pick/Drop Aisle** moves the putaway location into the aisle of the pick and drop location a storage unit was actually dropped at.
+  - Both are off by default, so putaway is unchanged until you turn them on.
+  - Each pick and drop location needs an **Aisle** that matches its racking, and capacity limits.
+
+  <Info>See [Suggest pick and drop locations at goods in](/knowledgebase/warehouse-setup/pick-and-drop-putaway-settings).</Info>
+
+  ## Updates
+
+  - **Pick and drop routing:** a putaway that Clarus routed via a pick and drop location can be completed into the suggested pick and drop location or a different one. See [Pick and drop locations](/knowledgebase/warehouse-setup/pick-and-drop-locations#rules-and-limits).
+
+</Update>
+
 <Update label="December 2026" description="15 December 2026" rss={{ title: "December 2026: raw-body file uploads removed from the API", description: "From 15 December 2026 the API's file upload endpoints accept multipart/form-data only. Sending the raw file as the request body stops working." }}>
 
   ## Raw-body file uploads removed from the API
